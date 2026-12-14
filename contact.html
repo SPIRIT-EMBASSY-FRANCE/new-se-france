@@ -119,8 +119,14 @@ futurs.forEach(e => {
 
 const q = encodeURIComponent(CONFIG.adresse);
 document.getElementById("adr").textContent = CONFIG.adresse;
-document.getElementById("apple").href = "https://maps.apple.com/?q=" + q;
-document.getElementById("google").href = "https://www.google.com/maps/search/?api=1&query=" + q;
+const ua = navigator.userAgent;
+const estApple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+const urlApple = "https://maps.apple.com/?q=" + q;
+const urlGoogle = "https://www.google.com/maps/search/?api=1&query=" + q;
+const pa = document.getElementById("apple"), pg = document.getElementById("google");
+pa.href = urlApple; pg.href = urlGoogle;
+if (estApple) { pa.textContent = "Ouvrir dans Plans"; pg.textContent = "Google Maps"; }
+else { pa.classList.add("masque"); pg.textContent = "Ouvrir dans Google Maps"; pg.classList.remove("bouton-vide"); }
 const ig = document.getElementById("insta");
 ig.href = CONFIG.instagram;
 ig.textContent = "Instagram " + CONFIG.instagramNom;
