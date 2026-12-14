@@ -1,6 +1,6 @@
 const LIENS = {
   // Adresse du script Google (inscriptions)
-  scriptInscription: "https://script.google.com/macros/s/AKfycbwHO4zunpMpJJopfbxc9B3zyOgb96PBbt3g0KTvc6mWgm5wJS0W1Mn93t1DzhAzpVfMng/exec",
+  scriptInscription: "https://script.google.com/macros/s/AKfycbz21cxGe006vkPmWjlXN4ftsw-BXMZdkoHN1dhAT88Z_0tE-iZHhZnkEK_1jaP3UD1CWA/exec",
 
   // Adresse du tableau de bord (Espace responsables)
   scriptTableau: "https://script.google.com/a/macros/spiritembassyfrance.fr/s/AKfycbyR39ly4jXNs5Dr4meRVvK90LKW_K3byGKo3DtJr5ol2kQYiw0ebCSWKbTdq1VVw9kOMw/exec",
