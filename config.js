@@ -13,11 +13,11 @@ const CONFIG = {
     { jour: "Mercredi", titre: "Culte d'enseignement", lieu: "Sur Zoom" }
   ],
   // debut / fin : AAAA-MM-JJTHH:MM (heure de Paris). "en" est optionnel.
-  evenements: [
+    evenements: [
     { debut: "2026-12-31T21:00", fin: "2026-12-31T23:59",
-      fr: "Veillée de fin d'année", en: "New Year's Eve vigil",
-      lieu: "43 avenue de la Division Leclerc, 95200 Sarcelles" }
-  ]
+      fr: "Exodus Night · Exodus Season 2026", en: "Exodus Night · Exodus Season 2026",
+      lieu: "Iconic Harare Hippodrome, Harare, Zimbabwe (en direct sur les plateformes GoodNewsWorld)" }
+  ],
 };
 
 document.addEventListener("DOMContentLoaded", () => {

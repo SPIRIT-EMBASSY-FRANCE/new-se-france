@@ -26,6 +26,7 @@
     "Bienvenue dans notre famille. Venez adorer, grandir et servir avec nous à Sarcelles et en ligne.":
       "Welcome to our family. Come worship, grow and serve with us in Sarcelles and online.",
     "Nos cultes":"Our services","Devenez membre":"Become a member",
+    "Rejoindre l'église en ligne":"Join church online",
     "Inscrivez-vous pour rejoindre la famille Spirit Embassy France.":"Sign up to join the Spirit Embassy France family.",
     "Une famille":"A family","Le baptême":"Baptism","Les cultes":"Services",
     "Des cellules de maison et des groupes de prière pour grandir ensemble, près de chez vous.":"House cells and prayer groups to grow together, close to home.",
@@ -41,7 +42,9 @@
     "Nous contacter":"Contact us","Nous trouver":"Find us",
     "Ouvrir dans Plans (iPhone)":"Open in Apple Maps","Ouvrir dans Google Maps":"Open in Google Maps",
     "Calendrier (iPhone / Apple)":"Calendar (iPhone / Apple)","Google Agenda":"Google Calendar",
-    "Écrire un e-mail":"Send an email","Passer au contenu":"Skip to content"
+    "Écrire un e-mail":"Send an email","Passer au contenu":"Skip to content",
+    "Politique de confidentialité":"Privacy policy","Éditeur du site":"Site publisher",
+    "Hébergement":"Hosting","Propriété intellectuelle":"Intellectual property","Église mère":"Mother church"
   };
 
   var lang = localStorage.getItem("lang") === "en" ? "en" : "fr";
@@ -135,12 +138,13 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
-})();
+
   // Mesure d'audience GoatCounter, sans cookie
-  if (!document.querySelector('script[data-goatcounter]')) {
+  if (!document.querySelector("script[data-goatcounter]")) {
     var gc = document.createElement("script");
     gc.async = true;
     gc.src = "//gc.zgo.at/count.js";
     gc.setAttribute("data-goatcounter", "https://se-france.goatcounter.com/count");
     document.head.appendChild(gc);
   }
+})();

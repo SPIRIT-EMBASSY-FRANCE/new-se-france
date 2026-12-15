@@ -33,6 +33,7 @@
     <h2 class="zoom-titre">Nous trouver</h2>
     <div class="zoom-carte">
       <p id="adr"></p>
+      <p id="appareil" class="aucune"></p>
       <div class="zoom-actions">
         <a class="bouton" id="apple" target="_blank" rel="noopener">Ouvrir dans Plans (iPhone)</a>
         <a class="bouton bouton-vide" id="google" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
@@ -120,13 +121,22 @@ futurs.forEach(e => {
 const q = encodeURIComponent(CONFIG.adresse);
 document.getElementById("adr").textContent = CONFIG.adresse;
 const ua = navigator.userAgent;
-const estApple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-const urlApple = "https://maps.apple.com/?q=" + q;
-const urlGoogle = "https://www.google.com/maps/search/?api=1&query=" + q;
+const estApple = /iPhone|iPad|iPod|Macintosh/.test(ua);
+const estAndroid = /Android/.test(ua);
 const pa = document.getElementById("apple"), pg = document.getElementById("google");
-pa.href = urlApple; pg.href = urlGoogle;
-if (estApple) { pa.textContent = "Ouvrir dans Plans"; pg.textContent = "Google Maps"; }
-else { pa.classList.add("masque"); pg.textContent = "Ouvrir dans Google Maps"; pg.classList.remove("bouton-vide"); }
+pa.href = "https://maps.apple.com/?q=" + q;
+pg.href = "https://www.google.com/maps/search/?api=1&query=" + q;
+const dispo = document.getElementById("appareil");
+if (estApple) {
+  dispo.textContent = "Appareil Apple détecté : nous vous proposons Plans.";
+  pa.textContent = "Ouvrir dans Plans";
+  pg.textContent = "Google Maps";
+} else {
+  pa.classList.add("masque");
+  pg.classList.remove("bouton-vide");
+  dispo.textContent = estAndroid ? "Android détecté : nous vous proposons Google Maps." : "Nous vous proposons Google Maps.";
+  pg.textContent = "Ouvrir dans Google Maps";
+}
 const ig = document.getElementById("insta");
 ig.href = CONFIG.instagram;
 ig.textContent = "Instagram " + CONFIG.instagramNom;
