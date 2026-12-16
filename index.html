@@ -18,6 +18,11 @@
   <link rel="stylesheet" href="style.css">
   <script src="config.js"></script>
   <script src="liens.js"></script>
+  <script>
+  if (LIENS.enConstruction && location.search.indexOf("apercu") < 0 && !sessionStorage.getItem("apercu")) {
+   location.replace("construction.html");
+  } else if (location.search.indexOf("apercu") >= 0) { sessionStorage.setItem("apercu", "1"); }
+  </script>
 </head>
 <body>
   <div class="liseret"></div>

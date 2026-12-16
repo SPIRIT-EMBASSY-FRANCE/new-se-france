@@ -44,7 +44,8 @@
     "Calendrier (iPhone / Apple)":"Calendar (iPhone / Apple)","Google Agenda":"Google Calendar",
     "Écrire un e-mail":"Send an email","Passer au contenu":"Skip to content",
     "Politique de confidentialité":"Privacy policy","Éditeur du site":"Site publisher",
-    "Hébergement":"Hosting","Propriété intellectuelle":"Intellectual property","Église mère":"Mother church"
+    "Hébergement":"Hosting","Propriété intellectuelle":"Intellectual property","Église mère":"Mother church",
+    "Sur place":"In person","Sur Zoom":"On Zoom","Sur place et Zoom":"In person and on Zoom"
   };
 
   var lang = localStorage.getItem("lang") === "en" ? "en" : "fr";
@@ -78,6 +79,42 @@
         if (v && Object.prototype.hasOwnProperty.call(EN, norm(v))) el.setAttribute(a, EN[norm(v)]);
       });
     });
+  }
+
+  /* Adresse et cultes lus depuis le Google Sheet (onglets Site et Cultes) */
+  function chargerSite() {
+    if (typeof LIENS === "undefined" || !LIENS.scriptSite) return;
+    fetch(LIENS.scriptSite).then(function (r) { return r.json(); }).then(function (d) {
+      var s = d.site || {};
+      if (s.rue) {
+        var adresse = s.rue + ", " + s.cp + " " + s.ville;
+        if (typeof CONFIG !== "undefined") CONFIG.adresse = adresse;
+        document.querySelectorAll('[data-c="adresse"]').forEach(function (el) { el.textContent = adresse; });
+        var adr = document.getElementById("adr");
+        if (adr) adr.textContent = adresse;
+        var q = encodeURIComponent(adresse);
+        var pa = document.getElementById("apple"), pg = document.getElementById("google");
+        if (pa) pa.href = "https://maps.apple.com/?q=" + q;
+        if (pg) pg.href = "https://www.google.com/maps/search/?api=1&query=" + q;
+      }
+      var liste = document.getElementById("cultes-liste");
+      if (liste && d.cultes && d.cultes.length) {
+        liste.innerHTML = "";
+        d.cultes.forEach(function (c) {
+          var div = document.createElement("div");
+          div.className = "carte";
+          var t = document.createElement("p");
+          t.className = "carte-titre";
+          t.textContent = c.jour + " · " + c.titre;
+          var m = document.createElement("p");
+          m.textContent = c.mode + " · " + String(c.heure).replace(":", "h");
+          div.appendChild(t);
+          div.appendChild(m);
+          liste.appendChild(div);
+        });
+        translate();
+      }
+    }).catch(function () {});
   }
 
   function init() {
@@ -134,6 +171,7 @@
     translate();
     setTimeout(translate, 400);
     setTimeout(translate, 1500);
+    chargerSite();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

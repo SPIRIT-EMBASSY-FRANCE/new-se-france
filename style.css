@@ -167,3 +167,5 @@ button.bouton:disabled { opacity:.6; cursor:wait; }
 @media (prefers-reduced-motion: reduce) {
   * { transition:none !important; animation:none !important; scroll-behavior:auto !important; }
 }
+.suivre { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+.suivre .bouton { text-align:center; width:100%; min-width:0; overflow-wrap:anywhere; }

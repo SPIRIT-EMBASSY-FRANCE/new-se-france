@@ -1,18 +1,25 @@
 const LIENS = {
-  // Adresse du script Google (inscriptions)
+  // Adresse du script Google (inscriptions et contact)
   scriptInscription: "https://script.google.com/macros/s/AKfycbz21cxGe006vkPmWjlXN4ftsw-BXMZdkoHN1dhAT88Z_0tE-iZHhZnkEK_1jaP3UD1CWA/exec",
 
   // Adresse du tableau de bord (Espace responsables)
   scriptTableau: "https://script.google.com/a/macros/spiritembassyfrance.fr/s/AKfycbw-5PLpCAKscczjMGaDvfEwaFMA0KRqZJYy-40Tx2NpzQ0yhcq929lBz7R1EcYAeUYuSw/exec",
 
+  // Adresse du script public "Site" (lit les onglets Site et Cultes). A remplir.
+  scriptSite: "https://script.google.com/macros/s/AKfycbzDu7uIIvrkWDYGeNFZSp6YZOFUYLYU4hZYSOQo-FKfDyI6f7aQXBQW8C2tuUYpxg0W/exec",
+
+  // Dossier Drive des photos : adresse du script galerie
+  scriptGalerie: "https://script.google.com/macros/s/AKfycbyTWhCcYbgdw4w2o8HHX5Dj3wnqnOBxY_syAn28zdJoteYJIL6669oyTWKeEsZ8kWA9Sg/exec",
+
+  // true = les visiteurs de la page d'accueil voient la page "en construction"
+  enConstruction: true,
+
   instagram: "https://www.instagram.com/spiritembassyparisofficial",
+  eonchat: "https://eonchat.online/app/u/spiritembassyparis",
   egliseMere: "https://www.goodnewsworld.com/",
   email: "media@spiritembassyfrance.fr",
 
   paypal: "https://www.paypal.com/donate/?hosted_button_id=XN3GDGBX3WWRQ",
-
-  // Dossier Drive des photos : adresse du script galerie
-  scriptGalerie: "https://script.google.com/macros/s/AKfycbyTWhCcYbgdw4w2o8HHX5Dj3wnqnOBxY_syAn28zdJoteYJIL6669oyTWKeEsZ8kWA9Sg/exec",
 
   // Réunions Zoom. jours : Lundi, Mardi, Mercredi, Jeudi, Vendredi, Samedi, Dimanche
   // heure : format 24h (heure de Paris). duree : en minutes.

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spirit Embassy France · Site en construction</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="liens.js"></script>
+</head>
+<body>
+  <div class="liseret"></div>
+  <header><nav><a href="construction.html" class="logo" data-c="nom"></a></nav></header>
+  <main class="zoom-liste">
+    <section class="hero" style="padding:50px 0 20px">
+      <div class="hero-logo" role="img" aria-label="Logo Spirit Embassy"></div>
+      <p class="devise" data-c="devise"></p>
+      <h1 style="font-size:clamp(36px,7vw,56px)">Site en construction</h1>
+      <p class="intro">Notre nouveau site arrive bientôt. En attendant, retrouvez-nous ici.</p>
+    </section>
+
+    <h2 class="zoom-titre">Nous trouver</h2>
+    <div class="zoom-carte">
+      <p id="adr"></p>
+      <div class="zoom-actions">
+        <a class="bouton" id="google" target="_blank" rel="noopener">Google Maps</a>
+        <a class="bouton bouton-vide" id="apple" target="_blank" rel="noopener">Plans</a>
+      </div>
+    </div>
+
+    <h2 class="zoom-titre">Rejoindre en ligne</h2>
+    <div id="zoom"></div>
+
+    <h2 class="zoom-titre">Nous suivre</h2>
+    <div class="zoom-carte"><div class="suivre">
+      <a class="bouton bouton-vide" id="insta" target="_blank" rel="noopener"></a>
+      <a class="bouton bouton-vide" id="eon" target="_blank" rel="noopener">EonChat</a>
+      <a class="bouton bouton-vide" id="mere" target="_blank" rel="noopener">goodnewsworld.com</a>
+    </div></div>
+    <p style="text-align:center"><a href="contact.html">Nous contacter</a></p>
+  </main>
+  <footer><p class="titre" data-c="devise"></p><p data-c="adresse"></p></footer>
+  <div class="liseret"></div>
+<script>
+var esc = function (s) { return String(s || "").replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
+var q = encodeURIComponent(CONFIG.adresse);
+document.getElementById("adr").textContent = CONFIG.adresse;
+document.getElementById("google").href = "https://www.google.com/maps/search/?api=1&query=" + q;
+document.getElementById("apple").href = "https://maps.apple.com/?q=" + q;
+document.getElementById("insta").href = LIENS.instagram;
+document.getElementById("insta").textContent = "Instagram " + CONFIG.instagramNom;
+document.getElementById("eon").href = LIENS.eonchat || "#";
+document.getElementById("mere").href = LIENS.egliseMere;
+
+var p = new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", weekday: "long" }).format(new Date());
+var jour = p.charAt(0).toUpperCase() + p.slice(1);
+var liste = LIENS.zoom.filter(function (z) { return z.jours.indexOf(jour) >= 0; });
+var autres = LIENS.zoom.filter(function (z) { return z.jours.indexOf(jour) < 0; });
+function carte(z) {
+  return '<div class="zoom-petite"><div><h3>' + esc(z.titre) + '</h3><p>' + esc(z.jours.join(", ")) + " · " + esc(z.heure).replace(":", "h") +
+    '</p></div><a class="bouton" href="' + esc(z.url) + '" target="_blank" rel="noopener">Rejoindre</a></div>';
+}
+document.getElementById("zoom").innerHTML =
+  (liste.length ? '<p class="aucune">Aujourd\'hui</p>' + liste.map(carte).join("") : "") +
+  (autres.length ? '<p class="aucune">Autres réunions</p>' + autres.map(carte).join("") : "");
+</script>
+<script src="site.js"></script>
+</body>
+</html>
