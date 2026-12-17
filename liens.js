@@ -3,7 +3,7 @@ const LIENS = {
   scriptInscription: "https://script.google.com/macros/s/AKfycbz21cxGe006vkPmWjlXN4ftsw-BXMZdkoHN1dhAT88Z_0tE-iZHhZnkEK_1jaP3UD1CWA/exec",
 
   // Adresse du tableau de bord (Espace responsables)
-  scriptTableau: "https://script.google.com/a/macros/spiritembassyfrance.fr/s/AKfycbw-5PLpCAKscczjMGaDvfEwaFMA0KRqZJYy-40Tx2NpzQ0yhcq929lBz7R1EcYAeUYuSw/exec",
+  scriptTableau: "https://script.google.com/a/macros/spiritembassyfrance.fr/s/AKfycbz_r6LOiSzCgCls48HtcxUO_BVPB_SFaG49mGd9y6DS5mkbKHYa9gSR1pBI3y7SixXOGg/exec",
 
   // Adresse du script public "Site" (lit les onglets Site et Cultes). A remplir.
   scriptSite: "https://script.google.com/macros/s/AKfycbzDu7uIIvrkWDYGeNFZSp6YZOFUYLYU4hZYSOQo-FKfDyI6f7aQXBQW8C2tuUYpxg0W/exec",
