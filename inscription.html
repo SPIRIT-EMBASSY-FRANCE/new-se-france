@@ -6,20 +6,19 @@
   <title>Inscription · Rejoindre Spirit Embassy France</title>
   <meta name="description" content="Inscrivez-vous pour rejoindre la famille Spirit Embassy France : membre, baptême, service dans l'église.">
   <link rel="canonical" href="https://spiritembassyfrance.fr/inscription.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spirit Embassy France">
   <meta property="og:title" content="Inscription · Spirit Embassy France">
   <meta property="og:description" content="Rejoignez la famille Spirit Embassy France.">
   <meta property="og:url" content="https://spiritembassyfrance.fr/inscription.html">
   <meta property="og:image" content="https://spiritembassyfrance.fr/logo.png">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#0B1530">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Spirit Embassy France">
-  <meta property="og:title" content="Inscription · Spirit Embassy France">
-  <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="style.css">
   <script src="config.js"></script>
   <script src="liens.js"></script>
@@ -70,7 +69,7 @@
         <label for="adresse">Adresse *</label><input id="adresse" name="adresse" required maxlength="150" autocomplete="street-address">
         <div class="ligne">
           <div><label for="cp">Code postal *</label>
-            <input id="cp" name="cp" required maxlength="10" pattern="[A-Za-z0-9 \-]{3,10}" autocomplete="postal-code"
+            <input id="cp" name="cp" required maxlength="10" inputmode="numeric" pattern="[A-Za-z0-9 \-]{3,10}" autocomplete="postal-code"
               title="Code postal valide, par exemple 95200"></div>
           <div><label for="ville">Ville *</label><input id="ville" name="ville" required maxlength="80" autocomplete="address-level2"></div>
         </div>
@@ -112,13 +111,15 @@
         <div id="bloc-servir" class="masque">
           <label for="domaine">Dans quel domaine souhaitez-vous servir ?</label>
           <input id="domaine" name="domaine" maxlength="100" placeholder="Ex. : média, louange, accueil, enfants, intercession, logistique...">
-          <label>Jours de disponibilité en semaine</label>
-          <div class="jours">
-            <label><input type="checkbox" name="jours" value="Lundi">Lundi</label>
-            <label><input type="checkbox" name="jours" value="Mardi">Mardi</label>
-            <label><input type="checkbox" name="jours" value="Mercredi">Mercredi</label>
-            <label><input type="checkbox" name="jours" value="Jeudi">Jeudi</label>
-            <label><input type="checkbox" name="jours" value="Vendredi">Vendredi</label>
+          <div role="group" aria-labelledby="jours-titre">
+            <span id="jours-titre" style="display:block;font-size:14px;margin:12px 0 4px;color:#cbd5e1">Jours de disponibilité en semaine</span>
+            <div class="jours">
+              <label><input type="checkbox" name="jours" value="Lundi">Lundi</label>
+              <label><input type="checkbox" name="jours" value="Mardi">Mardi</label>
+              <label><input type="checkbox" name="jours" value="Mercredi">Mercredi</label>
+              <label><input type="checkbox" name="jours" value="Jeudi">Jeudi</label>
+              <label><input type="checkbox" name="jours" value="Vendredi">Vendredi</label>
+            </div>
           </div>
         </div>
       </fieldset>
@@ -130,7 +131,7 @@
         </div>
       </fieldset>
 
-      <input class="cache" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input class="cache" id="site-piege" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="bouton" type="submit">Envoyer mon inscription</button>
       <p id="message" role="alert" aria-live="polite"></p>
     </form>
@@ -191,31 +192,4 @@ form.addEventListener("submit", async (e) => {
   const msg = document.getElementById("message");
   if (form.site.value || bouton.disabled) return;
   const d = new FormData(form);
-  d.set("jours", d.getAll("jours").join(", "));
-  bouton.disabled = true;
-  bouton.textContent = "Envoi en cours… ne fermez pas la page";
-  try {
-    const r = await fetch(LIENS.scriptInscription, { method: "POST", body: new URLSearchParams(d) });
-    const j = await r.json();
-    if (!j.ok) throw new Error(j.erreur || "refus");
-    localStorage.setItem("inscrit", "1");
-    form.reset();
-    msg.textContent = "";
-    afficherMerci();
-  } catch (err) {
-    bouton.disabled = false;
-    bouton.textContent = "Envoyer mon inscription";
-    msg.style.color = "#EF4135";
-    msg.textContent = "Inscription non enregistrée (" + err.message + "). Réessayez ou écrivez-nous à " + LIENS.email + ".";
-  }
-});
-
-document.getElementById("autre").addEventListener("click", (e) => {
-  e.preventDefault();
-  localStorage.removeItem("inscrit");
-  afficherFormulaire();
-});
-</script>
-<script src="site.js"></script>
-</body>
-</html>
+  d.set("j
