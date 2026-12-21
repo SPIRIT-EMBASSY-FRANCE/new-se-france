@@ -192,4 +192,31 @@ form.addEventListener("submit", async (e) => {
   const msg = document.getElementById("message");
   if (form.site.value || bouton.disabled) return;
   const d = new FormData(form);
-  d.set("j
+  d.set("jours", d.getAll("jours").join(", "));
+  bouton.disabled = true;
+  bouton.textContent = "Envoi en cours… ne fermez pas la page";
+  try {
+    const r = await fetch(LIENS.scriptInscription, { method: "POST", body: new URLSearchParams(d) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.erreur || "refus");
+    localStorage.setItem("inscrit", "1");
+    form.reset();
+    msg.textContent = "";
+    afficherMerci();
+  } catch (err) {
+    bouton.disabled = false;
+    bouton.textContent = "Envoyer mon inscription";
+    msg.style.color = "#EF4135";
+    msg.textContent = "Inscription non enregistrée (" + err.message + "). Réessayez ou écrivez-nous à " + LIENS.email + ".";
+  }
+});
+
+document.getElementById("autre").addEventListener("click", (e) => {
+  e.preventDefault();
+  localStorage.removeItem("inscrit");
+  afficherFormulaire();
+});
+</script>
+<script src="site.js"></script>
+</body>
+</html>
