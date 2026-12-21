@@ -62,3 +62,7 @@ const LIENS = {
     // { titre: "Culte du 12 mars", url: "https://..." }
   ]
 };
+LIENS.espaceUrl = function () {
+  return "https://accounts.google.com/AccountChooser?hd=spiritembassyfrance.fr&continue=" +
+    encodeURIComponent(LIENS.scriptTableau);
+};
