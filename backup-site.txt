@@ -1,0 +1,1802 @@
+################################################################
+# FULL BACKUP - Spirit Embassy France
+# Generated: 2026-12-24 12:07
+#
+# INSTRUCTIONS FOR THE AI:
+# - Each file starts with "===== FILE: name =====" and ends with
+#   "===== END FILE =====".
+# - When I ask for a change, return only the modified file,
+#   in full, with the same name.
+#
+# NOTES:
+# - theme-color: the browser top-bar color on mobile is hard-coded
+#   to #0A0D14 in the <meta name="theme-color"> tag of index,
+#   inscription, zoom, don, contact and galerie. site.js also sets
+#   #0A0D14 on every page that loads it (including construction,
+#   mentions and confidentialite). To change it, update both places.
+# - style.css is the active stylesheet. Any other style*.css file
+#   is an older or alternative version kept for reference.
+# - Images (logo.png, favicons) and site.webmanifest are not
+#   included in this file.
+################################################################
+===== FILE: confidentialite.html =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Politique de confidentialité · Spirit Embassy France</title>
+  <meta name="description" content="Comment Spirit Embassy France protège vos données personnelles (RGPD).">
+  <link rel="canonical" href="https://spiritembassyfrance.fr/confidentialite.html">
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="liens.js"></script>
+</head>
+<body>
+  <div class="liseret"></div>
+  <header><nav>
+    <a href="index.html" class="logo" data-c="nom"></a>
+    <div class="liens"><a href="index.html">Accueil</a><a href="index.html#cultes">Cultes</a><a href="zoom.html">Zoom</a></div>
+  </nav></header>
+  <main class="texte">
+    <h1>Politique de confidentialité</h1>
+    <div class="alerte">Modèle à faire relire avant la mise en ligne. Complétez les champs entre crochets.</div>
+    <h2>Données collectées</h2>
+    <p>Inscription : identité, e-mail, téléphone, adresse, date de naissance, genre, parcours de baptême et souhait de servir. Contact : nom, e-mail et message.</p>
+    <h2>Finalité</h2>
+    <p>Vous contacter et gérer la vie de l'église (cellules, baptêmes, équipes, assemblées). Vos données ne sont ni publiées ni vendues.</p>
+    <h2>Données sensibles</h2>
+    <p>Le baptême et l'engagement dans l'église révèlent une appartenance religieuse. Nous ne les traitons qu'avec votre consentement explicite, donné à l'inscription.</p>
+    <h2>Accès et conservation</h2>
+    <p>Seuls les responsables autorisés y accèdent, avec un compte professionnel protégé. Les données sont conservées tant que vous êtes membre, puis [durée, par exemple 3 ans] après votre dernier contact.</p>
+    <h2>Prestataires</h2>
+    <p>Google Workspace (stockage et e-mails), PayPal (dons), GoatCounter (mesure d'audience sans cookie).</p>
+    <h2>Vos droits</h2>
+    <p>Accès, rectification, suppression, opposition : écrivez à <a href="mailto:dpo@spiritembassyfrance.fr">dpo@spiritembassyfrance.fr</a>.
+  </main>
+  <footer><p class="titre" data-c="devise"></p><p data-c="adresse"></p></footer>
+  <div class="liseret"></div>
+  <script src="site.js"></script>
+</body>
+</html>
+===== END FILE =====
+
+===== FILE: construction.html =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spirit Embassy France · Site en construction</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="liens.js"></script>
+</head>
+<body>
+  <div class="liseret"></div>
+  <header><nav><a href="construction.html" class="logo" data-c="nom"></a></nav></header>
+  <main class="zoom-liste">
+    <section class="hero" style="padding:50px 0 20px">
+      <div class="hero-logo" role="img" aria-label="Logo Spirit Embassy"></div>
+      <p class="devise" data-c="devise"></p>
+      <h1 style="font-size:clamp(36px,7vw,56px)">Site en construction</h1>
+      <p class="intro">Notre nouveau site arrive bientôt. En attendant, retrouvez-nous ici.</p>
+    </section>
+
+    <h2 class="zoom-titre">Nous trouver</h2>
+    <div class="zoom-carte">
+      <p id="adr"></p>
+      <div class="zoom-actions">
+        <a class="bouton" id="google" target="_blank" rel="noopener">Google Maps</a>
+        <a class="bouton bouton-vide" id="apple" target="_blank" rel="noopener">Plans</a>
+      </div>
+    </div>
+
+    <h2 class="zoom-titre">Nos cultes</h2>
+    <div id="cultes-liste"></div>
+    <h2 class="zoom-titre">Rejoindre en ligne</h2>
+    <div id="zoom"></div>
+
+    <h2 class="zoom-titre">Nous suivre</h2>
+    <div class="zoom-carte"><div class="suivre">
+      <a class="bouton bouton-vide" id="insta" target="_blank" rel="noopener"></a>
+      <a class="bouton bouton-vide" id="eon" target="_blank" rel="noopener">EonChat</a>
+      <a class="bouton bouton-vide" id="mere" target="_blank" rel="noopener">goodnewsworld.com</a>
+    </div></div>
+    <p style="text-align:center"><a href="contact.html">Nous contacter</a></p>
+  </main>
+  <footer><p class="titre" data-c="devise"></p><p data-c="adresse"></p></footer>
+  <div class="liseret"></div>
+<script>
+var esc = function (s) { return String(s || "").replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
+var q = encodeURIComponent(CONFIG.adresse);
+document.getElementById("adr").textContent = CONFIG.adresse;
+document.getElementById("google").href = "https://www.google.com/maps/search/?api=1&query=" + q;
+document.getElementById("apple").href = "https://maps.apple.com/?q=" + q;
+document.getElementById("insta").href = LIENS.instagram;
+document.getElementById("insta").textContent = "Instagram " + CONFIG.instagramNom;
+document.getElementById("eon").href = LIENS.eonchat || "#";
+document.getElementById("mere").href = LIENS.egliseMere;
+
+var p = new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", weekday: "long" }).format(new Date());
+var jour = p.charAt(0).toUpperCase() + p.slice(1);
+var liste = LIENS.zoom.filter(function (z) { return z.jours.indexOf(jour) >= 0; });
+var autres = LIENS.zoom.filter(function (z) { return z.jours.indexOf(jour) < 0; });
+function carte(z) {
+  return '<div class="zoom-petite"><div><h3>' + esc(z.titre) + '</h3><p>' + esc(z.jours.join(", ")) + " · " + esc(z.heure).replace(":", "h") +
+    '</p></div><a class="bouton" href="' + esc(z.url) + '" target="_blank" rel="noopener">Rejoindre</a></div>';
+}
+document.getElementById("zoom").innerHTML =
+  (liste.length ? '<p class="aucune">Aujourd\'hui</p>' + liste.map(carte).join("") : "") +
+  (autres.length ? '<p class="aucune">Autres réunions</p>' + autres.map(carte).join("") : "");
+</script>
+<script src="site.js"></script>
+</body>
+</html>
+===== END FILE =====
+
+===== FILE: contact.html =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Événements et contact · Spirit Embassy France</title>
+  <link rel="canonical" href="https://spiritembassyfrance.fr/contact.html">
+  <meta property="og:url" content="https://spiritembassyfrance.fr/contact.html">
+  <meta property="og:image" content="https://spiritembassyfrance.fr/logo.png">
+  <meta name="description" content="Prochains événements, adresse et formulaire de contact de Spirit Embassy France à Sarcelles.">
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0A0D14">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spirit Embassy France">
+  <meta property="og:title" content="Événements et contact · Spirit Embassy France">
+  <meta property="og:description" content="Prochains événements, adresse et contact.">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="liens.js"></script>
+</head>
+<body>
+  <div class="liseret"></div>
+  <header><nav>
+    <a href="index.html" class="logo" data-c="nom"></a>
+    <div class="liens"><a href="index.html">Accueil</a><a href="index.html#cultes">Cultes</a><a href="zoom.html">Zoom</a></div>
+  </nav></header>
+
+  <main class="zoom-liste">
+    <h1 style="font-size:44px;text-align:center">Prochains événements</h1>
+    <div id="evts"></div>
+
+    <h2 class="zoom-titre">Nous trouver</h2>
+    <div class="zoom-carte">
+      <p id="adr"></p>
+      <p id="appareil" class="aucune"></p>
+      <div class="zoom-actions">
+        <a class="bouton" id="apple" target="_blank" rel="noopener">Ouvrir dans Plans (iPhone)</a>
+        <a class="bouton bouton-vide" id="google" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+      </div>
+    </div>
+
+    <h2 class="zoom-titre">Nous contacter</h2>
+    <div class="zoom-carte">
+      <form id="cform">
+        <label for="c-nom">Nom *</label>
+        <input id="c-nom" name="nom" required maxlength="80" autocomplete="name">
+        <label for="c-email">E-mail *</label>
+        <input id="c-email" type="email" name="email" required maxlength="120" autocomplete="email">
+        <label for="c-msg">Message *</label>
+        <textarea id="c-msg" name="message" required maxlength="2000" rows="6"></textarea>
+        <div class="coche" style="margin-top:12px">
+          <input type="checkbox" name="rgpd" id="c-rgpd" required>
+          <label for="c-rgpd" style="margin:0">J'accepte que mes informations soient utilisées pour répondre à ma demande. Voir la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>. *</label>
+        </div>
+        <input class="cache" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="bouton" type="submit" style="margin-top:16px">Envoyer le message</button>
+        <p id="cmsg" role="alert" aria-live="polite" style="text-align:center;font-weight:600;min-height:1.5em"></p>
+      </form>
+      <div class="zoom-actions">
+        <a class="bouton bouton-vide" id="insta" target="_blank" rel="noopener"></a>
+      </div>
+    </div>
+  </main>
+
+  <footer><p class="titre" data-c="devise"></p><p data-c="adresse"></p></footer>
+  <div class="liseret"></div>
+
+<script>
+const en = localStorage.getItem("lang") === "en";
+const compact = s => s.replace(/[-:]/g, "") + "00";
+
+function icsLink(e, titre) {
+  const lieu = (e.lieu || CONFIG.adresse).replace(/([,;\\])/g, "\\$1");
+  const t = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Spirit Embassy France//FR", "BEGIN:VEVENT",
+    "UID:" + compact(e.debut) + "@spiritembassyfrance.fr",
+    "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z",
+    "DTSTART;TZID=Europe/Paris:" + compact(e.debut),
+    "DTEND;TZID=Europe/Paris:" + compact(e.fin || e.debut),
+    "SUMMARY:" + titre.replace(/([,;\\])/g, "\\$1"),
+    "LOCATION:" + lieu,
+    "END:VEVENT", "END:VCALENDAR"
+  ].join("\r\n");
+  return "data:text/calendar;charset=utf-8," + encodeURIComponent(t);
+}
+
+function googleLink(e, titre) {
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(titre) +
+    "&dates=" + compact(e.debut) + "/" + compact(e.fin || e.debut) +
+    "&ctz=Europe/Paris&location=" + encodeURIComponent(e.lieu || CONFIG.adresse);
+}
+
+const maintenant = new Date();
+const futurs = (CONFIG.evenements || [])
+  .filter(e => new Date(e.fin || e.debut) >= maintenant)
+  .sort((a, b) => a.debut.localeCompare(b.debut));
+
+const box = document.getElementById("evts");
+if (!futurs.length) {
+  box.innerHTML = '<p class="aucune" style="text-align:center">Aucun événement programmé pour le moment.</p>';
+}
+futurs.forEach(e => {
+  const titre = en ? (e.en || e.fr) : e.fr;
+  const d = new Date(e.debut).toLocaleString(en ? "en-GB" : "fr-FR",
+    { weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  const div = document.createElement("div");
+  div.className = "evt";
+  div.innerHTML = '<h3></h3><p class="quand"></p><p class="lieu"></p><div class="actions">' +
+    '<a class="bouton" download="evenement.ics">Calendrier (iPhone / Apple)</a>' +
+    '<a class="bouton bouton-vide" target="_blank" rel="noopener">Google Agenda</a></div>';
+  div.querySelector("h3").textContent = titre;
+  div.querySelector(".quand").textContent = d;
+  div.querySelector(".lieu").textContent = e.lieu || CONFIG.adresse;
+  const a = div.querySelectorAll("a");
+  a[0].href = icsLink(e, titre);
+  a[1].href = googleLink(e, titre);
+  box.appendChild(div);
+});
+
+const q = encodeURIComponent(CONFIG.adresse);
+document.getElementById("adr").textContent = CONFIG.adresse;
+const ua = navigator.userAgent;
+const estApple = /iPhone|iPad|iPod|Macintosh/.test(ua);
+const estAndroid = /Android/.test(ua);
+const pa = document.getElementById("apple"), pg = document.getElementById("google");
+pa.href = "https://maps.apple.com/?q=" + q;
+pg.href = "https://www.google.com/maps/search/?api=1&query=" + q;
+const dispo = document.getElementById("appareil");
+if (estApple) {
+  dispo.textContent = "Appareil Apple détecté : nous vous proposons Plans.";
+  pa.textContent = "Ouvrir dans Plans";
+  pg.textContent = "Google Maps";
+} else {
+  pa.classList.add("masque");
+  pg.classList.remove("bouton-vide");
+  dispo.textContent = estAndroid ? "Android détecté : nous vous proposons Google Maps." : "Nous vous proposons Google Maps.";
+  pg.textContent = "Ouvrir dans Google Maps";
+}
+const ig = document.getElementById("insta");
+ig.href = CONFIG.instagram;
+ig.textContent = "Instagram " + CONFIG.instagramNom;
+
+const cf = document.getElementById("cform"), cm = document.getElementById("cmsg");
+cf.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (cf.site.value) return;
+  const b = cf.querySelector("button");
+  if (b.disabled) return;
+  const d = new FormData(cf);
+  d.set("type", "contact");
+  b.disabled = true; b.textContent = "Envoi en cours…";
+  try {
+    const r = await fetch(LIENS.scriptInscription, { method: "POST", body: new URLSearchParams(d) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.erreur || "refus");
+    cf.reset();
+    cm.style.color = "#7ee0a0";
+    cm.textContent = "✅ Merci ! Votre message a bien été envoyé. Nous vous répondrons bientôt.";
+  } catch (err) {
+    cm.style.color = "#EF4135";
+    cm.textContent = "Message non envoyé (" + err.message + "). Réessayez plus tard.";
+  }
+  b.disabled = false; b.textContent = "Envoyer le message";
+});
+</script>
+<script src="site.js"></script>
+</body>
+</html>
+===== END FILE =====
+
+===== FILE: don.html =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Donner : offrande, dîme, semence · Spirit Embassy France</title>
+  <meta name="description" content="Soutenez l'œuvre de Dieu : offrandes, semences, dîme, aide sociale ou partenariat mensuel, par paiement sécurisé PayPal.">
+  <link rel="canonical" href="https://spiritembassyfrance.fr/don.html">
+  <meta property="og:title" content="Donner · Spirit Embassy France">
+  <meta property="og:description" content="Offrandes, dîme et partenariat, paiement sécurisé.">
+  <meta property="og:url" content="https://spiritembassyfrance.fr/don.html">
+  <meta property="og:image" content="https://spiritembassyfrance.fr/logo.png">
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0A0D14">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spirit Embassy France">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="liens.js"></script>
+</head>
+<body>
+  <div class="liseret"></div>
+  <header><nav>
+    <a href="index.html" class="logo" data-c="nom"></a>
+    <div class="liens"><a href="index.html">Accueil</a><a href="zoom.html">Zoom</a><a href="galerie.html">Temps forts</a>
+      <a href="inscription.html" class="bouton">Je m'inscris</a></div>
+  </nav></header>
+
+  <main>
+    <section class="formulaire">
+      <h1>Donner</h1>
+      <p class="sous">Merci de soutenir l'œuvre de Dieu à Spirit Embassy France.</p>
+    </section>
+    <p class="verset">« Que chacun donne comme il l'a résolu en son cœur, sans tristesse ni contrainte ; car Dieu aime celui qui donne avec joie. » <br><small>2 Corinthiens 9:7</small></p>
+
+    <div class="dons" id="dons"></div>
+    <p class="securite">Paiement sécurisé par PayPal (compte PayPal ou carte bancaire). Aucune donnée bancaire n'est conservée sur ce site.</p>
+  </main>
+
+  <footer><p class="titre" data-c="devise"></p><p data-c="adresse"></p></footer>
+  <div class="liseret"></div>
+
+<script>
+const types = [
+  ["Offrandes et semences", "Une offrande ou une semence pour l'œuvre de Dieu."],
+  ["Dîme", "Rendez à Dieu la dîme de vos revenus."],
+  ["Social", "Soutenez l'aide aux personnes dans le besoin."],
+  ["Devenir partenaire", "Un don régulier chaque mois. Sur la page PayPal, choisissez « Mensuel »."]
+];
+document.getElementById("dons").innerHTML = types.map(([t, d]) => `
+  <div class="don-carte ${t === "Devenir partenaire" ? "partenaire" : ""}">
+    <h2>${t}</h2><p>${d}</p>
+    <a class="bouton" href="${LIENS.paypal}" target="_blank" rel="noopener" aria-label="Donner : ${t} (s'ouvre dans un nouvel onglet)">Donner</a>
+  </div>`).join("");
+</script>
+<script src="site.js"></script>
+</body>
+</html>
+===== END FILE =====
+
+===== FILE: galerie.html =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Temps forts et photos · Spirit Embassy France</title>
+  <meta name="description" content="Revivez les moments marquants de notre église : cultes, baptêmes et événements à Sarcelles.">
+  <link rel="canonical" href="https://spiritembassyfrance.fr/galerie.html">
+  <meta property="og:title" content="Temps forts · Spirit Embassy France">
+  <meta property="og:description" content="Les moments marquants de notre église.">
+  <meta property="og:url" content="https://spiritembassyfrance.fr/galerie.html">
+  <meta property="og:image" content="https://spiritembassyfrance.fr/logo.png">
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0A0D14">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spirit Embassy France">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="liens.js"></script>
+</head>
+<body>
+  <div class="liseret"></div>
+  <header><nav>
+    <a href="index.html" class="logo" data-c="nom"></a>
+    <div class="liens"><a href="index.html">Accueil</a><a href="zoom.html">Zoom</a><a href="don.html">Donner</a>
+      <a href="inscription.html" class="bouton">Je m'inscris</a></div>
+  </nav></header>
+
+  <main>
+    <section class="formulaire">
+      <h1>Temps forts</h1>
+      <p class="sous">Revivez les moments marquants de notre église.</p>
+    </section>
+    <div class="carrousel" id="carrousel" role="region" aria-label="Galerie photos">
+      <div class="piste" id="piste"></div>
+      <button type="button" class="fleche g" id="prec" aria-label="Précédent">‹</button>
+      <button type="button" class="fleche d" id="suiv" aria-label="Suivant">›</button>
+      <div class="points" id="points"></div>
+    </div>
+    <p class="aucune" id="vide" style="text-align:center" role="status"></p>
+  </main>
+
+  <footer><p class="titre" data-c="devise"></p><p data-c="adresse"></p></footer>
+  <div class="liseret"></div>
+
+<script>
+const esc = s => String(s || "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+let n = 0, i = 0, minuteur;
+const piste = document.getElementById("piste"), points = document.getElementById("points");
+const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function aller(k) {
+  i = (k + n) % n;
+  piste.style.transform = "translateX(-" + i * 100 + "%)";
+  [...points.children].forEach((p, j) => p.classList.toggle("actif", j === i));
+}
+function demarrer() {
+  clearInterval(minuteur);
+  if (!reduit && n > 1) minuteur = setInterval(() => aller(i + 1), 5000);
+}
+
+fetch(LIENS.scriptGalerie).then(r => r.json()).then(liste => {
+  n = liste.length;
+  if (!n) {
+    document.getElementById("carrousel").classList.add("masque");
+    document.getElementById("vide").textContent = "Les photos arrivent bientôt.";
+    return;
+  }
+  piste.innerHTML = liste.map(p => `
+    <div class="diapo"><img loading="lazy" alt="Photo de Spirit Embassy France"
+      src="https://drive.google.com/thumbnail?id=${encodeURIComponent(p.id)}&sz=w1600"></div>`).join("");
+  points.innerHTML = liste.map((_, j) => `<span data-j="${j}"></span>`).join("");
+  aller(0); demarrer();
+}).catch(() => {
+  document.getElementById("carrousel").classList.add("masque");
+  document.getElementById("vide").textContent = "Galerie momentanément indisponible.";
+});
+
+document.getElementById("prec").onclick = () => { aller(i - 1); demarrer(); };
+document.getElementById("suiv").onclick = () => { aller(i + 1); demarrer(); };
+points.onclick = e => { if (e.target.dataset.j) { aller(+e.target.dataset.j); demarrer(); } };
+const car = document.getElementById("carrousel");
+car.onmouseenter = () => clearInterval(minuteur);
+car.onmouseleave = demarrer;
+car.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") { aller(i - 1); demarrer(); }
+  if (e.key === "ArrowRight") { aller(i + 1); demarrer(); }
+});
+let x0 = null;
+car.addEventListener("touchstart", e => x0 = e.touches[0].clientX, { passive: true });
+car.addEventListener("touchend", e => {
+  if (x0 === null) return;
+  const dx = e.changedTouches[0].clientX - x0;
+  if (Math.abs(dx) > 40) { aller(i + (dx < 0 ? 1 : -1)); demarrer(); }
+  x0 = null;
+});
+</script>
+<script src="site.js"></script>
+</body>
+</html>
+===== END FILE =====
+
+===== FILE: index.html =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spirit Embassy France · Église à Sarcelles</title>
+  <meta name="description" content="Spirit Embassy France, église chrétienne prophétique à Sarcelles (95) et en ligne sur Zoom. Cultes, baptême, cellules de maison, prière, foi et guérison. Branche francophone de GoodNews World.">
+  <link rel="canonical" href="https://spiritembassyfrance.fr/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spirit Embassy France">
+  <meta property="og:title" content="Spirit Embassy France · Église à Sarcelles et en ligne">
+  <meta property="og:description" content="Venez adorer, grandir et servir avec nous à Sarcelles et en ligne.">
+  <meta property="og:url" content="https://spiritembassyfrance.fr/">
+  <meta property="og:image" content="https://spiritembassyfrance.fr/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="description" content="Église Spirit Embassy France à Sarcelles : cultes sur place et sur Zoom, baptême, inscription.">
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0A0D14">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="liens.js"></script>
+  <script>
+  if (LIENS.enConstruction && location.search.indexOf("apercu") < 0 && !sessionStorage.getItem("apercu")) {
+   location.replace("construction.html");
+  } else if (location.search.indexOf("apercu") >= 0) { sessionStorage.setItem("apercu", "1"); }
+  </script>
+</head>
+<body>
+  <div class="liseret"></div>
+  <header>
+    <nav>
+      <a href="index.html" class="logo" data-c="nom"></a>
+      <div class="liens">
+        <a href="index.html">Accueil</a>
+        <a href="index.html#cultes">Cultes</a>
+        <a href="zoom.html">Zoom</a>
+        <a href="galerie.html">Temps forts</a>
+        <a href="don.html">Donner</a>
+        <a href="inscription.html" class="bouton">Je m'inscris</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-logo" role="img" aria-label="Logo Spirit Embassy Paris"></div>
+      <p class="devise" data-c="devise"></p>
+      <h1 data-c="nom"></h1>
+      <p class="theme" data-c="theme"></p>
+      <p class="theme-en" data-c="themeEn"></p>
+      <p class="intro">Bienvenue dans notre famille. Venez adorer, grandir et servir avec nous à Sarcelles et en ligne.</p>
+      <div class="boutons">
+        <a href="inscription.html" class="bouton">Je m'inscris</a>
+        <a href="zoom.html" class="bouton bouton-vide">Rejoindre sur Zoom</a>
+      </div>
+    </section>
+
+    <section class="piliers">
+      <div class="carte"><h2>Une famille</h2><p>Des cellules de maison et des groupes de prière pour grandir ensemble, près de chez vous.</p></div>
+      <div class="carte"><h2>Le baptême</h2><p>Faites le pas de la foi et accompagnez-vous d'un parcours vers le baptême.</p></div>
+      <div class="carte"><h2>Les cultes</h2><p>Des cultes chaque semaine, sur place à Sarcelles et en ligne sur Zoom.</p></div>
+    </section>
+
+    <section class="centre" id="cultes">
+      <h2>Nos cultes</h2>
+      <div id="cultes-liste"></div>
+      <p style="text-align:center;margin-top:20px">
+        <a href="zoom.html" class="bouton">Rejoindre l'église en ligne</a>
+      </p>
+    </section>
+
+    <section class="centre">
+      <div class="appel">
+        <h2>Devenez membre</h2>
+        <p>Inscrivez-vous pour rejoindre la famille Spirit Embassy France.</p>
+        <div class="boutons">
+          <a href="inscription.html" class="bouton">Je m'inscris</a>
+          <a href="don.html" class="bouton bouton-vide">Donner</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="titre" data-c="devise"></p>
+    <p data-c="adresse"></p>
+    <p><a id="lien-insta" href="#"></a> · Église mère : <a id="lien-mere" href="#">goodnewsworld.com</a></p>
+    <p style="font-size:12px;margin-top:14px"><a id="lien-resp" href="#" style="color:#b4c0d4;text-decoration:none">Espace responsables</a></p>
+  </footer>
+  <div class="liseret"></div>
+
+<script>
+const insta = document.getElementById("lien-insta");
+insta.href = LIENS.instagram;
+insta.textContent = CONFIG.instagramNom;
+document.getElementById("lien-mere").href = LIENS.egliseMere;
+document.getElementById("lien-resp").href = LIENS.espaceUrl();
+</script>
+<script src="site.js"></script>
+</body>
+</html>
+===== END FILE =====
+
+===== FILE: inscription.html =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscription · Rejoindre Spirit Embassy France</title>
+  <meta name="description" content="Inscrivez-vous pour rejoindre la famille Spirit Embassy France : membre, baptême, service dans l'église.">
+  <link rel="canonical" href="https://spiritembassyfrance.fr/inscription.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spirit Embassy France">
+  <meta property="og:title" content="Inscription · Spirit Embassy France">
+  <meta property="og:description" content="Rejoignez la famille Spirit Embassy France.">
+  <meta property="og:url" content="https://spiritembassyfrance.fr/inscription.html">
+  <meta property="og:image" content="https://spiritembassyfrance.fr/logo.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0A0D14">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="liens.js"></script>
+</head>
+<body>
+  <div class="liseret"></div>
+  <header><nav>
+    <a href="index.html" class="logo" data-c="nom"></a>
+    <div class="liens"><a href="index.html">Accueil</a><a href="index.html#cultes">Cultes</a><a href="zoom.html">Zoom</a></div>
+  </nav></header>
+
+  <main class="formulaire">
+    <h1>Inscription</h1>
+    <p class="sous">Rejoignez la famille Spirit Embassy France.</p>
+
+    <form id="form">
+      <fieldset><legend>Identité</legend>
+        <div class="ligne">
+          <div><label for="prenom">Prénom *</label><input id="prenom" name="prenom" required maxlength="60" autocomplete="given-name"></div>
+          <div><label for="nom">Nom *</label><input id="nom" name="nom" required maxlength="60" autocomplete="family-name"></div>
+        </div>
+        <label for="email">E-mail *</label>
+        <input id="email" type="email" name="email" required maxlength="120" autocomplete="email"
+          pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}"
+          title="Entrez une adresse e-mail valide, par exemple nom@exemple.fr">
+        <label for="telephone">Téléphone *</label>
+        <div class="tel">
+          <select name="indicatif" aria-label="Indicatif téléphonique">
+            <option>+33</option><option>+32</option><option>+41</option><option>+44</option>
+            <option>+1</option><option>+49</option><option>+34</option><option>+39</option>
+            <option>+351</option><option>+237</option><option>+243</option><option>+242</option>
+            <option>+225</option><option>+221</option><option>+229</option><option>+228</option>
+            <option>+234</option><option>+233</option><option>+212</option><option>+213</option>
+          </select>
+          <input id="telephone" type="tel" name="telephone" required maxlength="15" inputmode="numeric" autocomplete="tel-national"
+            pattern="[0-9 .\-]{6,15}" title="Chiffres uniquement, par exemple 6 12 34 56 78"
+            placeholder="6 12 34 56 78">
+        </div>
+        <div class="ligne">
+          <div><label for="naissance">Date de naissance</label><input type="date" name="naissance" id="naissance" min="1900-01-01" autocomplete="bday"></div>
+          <div><label for="genre">Genre</label>
+            <select id="genre" name="genre"><option value="">-</option><option>Femme</option><option>Homme</option></select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset><legend>Adresse</legend>
+        <label for="adresse">Adresse *</label><input id="adresse" name="adresse" required maxlength="150" autocomplete="street-address">
+        <div class="ligne">
+          <div><label for="cp">Code postal *</label>
+            <input id="cp" name="cp" required maxlength="10" inputmode="numeric" pattern="[A-Za-z0-9 \-]{3,10}" autocomplete="postal-code"
+              title="Code postal valide, par exemple 95200"></div>
+          <div><label for="ville">Ville *</label><input id="ville" name="ville" required maxlength="80" autocomplete="address-level2"></div>
+        </div>
+        <label for="pays">Pays</label><input id="pays" name="pays" value="France" maxlength="60" autocomplete="country-name">
+      </fieldset>
+
+      <fieldset><legend>Parcours</legend>
+        <label for="baptise">Avez-vous déjà été baptisé(e) ? *</label>
+        <select name="baptise" id="baptise" required>
+          <option value="">-</option><option>Non</option><option>Oui</option>
+        </select>
+
+        <div id="bloc-non" class="masque">
+          <label for="interet">Souhaitez-vous être baptisé(e) ?</label>
+          <select id="interet" name="interetBapteme">
+            <option>Oui, je souhaite être baptisé(e)</option>
+            <option>Je souhaite en savoir plus</option>
+            <option selected>Pas pour le moment</option>
+          </select>
+        </div>
+
+        <div id="bloc-oui" class="masque">
+          <label for="annee">En quelle année avez-vous été baptisé(e) ?</label>
+          <input id="annee" type="number" name="anneeBapteme" min="1930" max="2100" placeholder="Ex. 2015">
+          <label for="rebapteme">Souhaitez-vous être rebaptisé(e) ?</label>
+          <select id="rebapteme" name="rebapteme"><option>Non</option><option>Oui</option></select>
+        </div>
+      </fieldset>
+
+      <fieldset><legend>Servir l'église</legend>
+        <label for="servir">Souhaitez-vous servir dans l'église ? *</label>
+        <select name="servir" id="servir" required>
+          <option value="">-</option>
+          <option>Oui, je souhaite servir</option>
+          <option>Je souhaite en savoir plus</option>
+          <option>Pas pour le moment</option>
+        </select>
+
+        <div id="bloc-servir" class="masque">
+          <label for="domaine">Dans quel domaine souhaitez-vous servir ?</label>
+          <input id="domaine" name="domaine" maxlength="100" placeholder="Ex. : média, louange, accueil, enfants, intercession, logistique...">
+          <div role="group" aria-labelledby="jours-titre">
+            <span id="jours-titre" style="display:block;font-size:14px;margin:12px 0 4px;color:#cbd5e1">Jours de disponibilité en semaine</span>
+            <div class="jours">
+              <label><input type="checkbox" name="jours" value="Lundi">Lundi</label>
+              <label><input type="checkbox" name="jours" value="Mardi">Mardi</label>
+              <label><input type="checkbox" name="jours" value="Mercredi">Mercredi</label>
+              <label><input type="checkbox" name="jours" value="Jeudi">Jeudi</label>
+              <label><input type="checkbox" name="jours" value="Vendredi">Vendredi</label>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset><legend>Consentement</legend>
+        <div class="coche">
+          <input type="checkbox" name="rgpd" id="rgpd" required>
+          <label for="rgpd" style="margin:0">J'accepte que Spirit Embassy France conserve mes données pour me contacter et gérer l'église (RGPD). Elles ne sont jamais publiées ni vendues. Je peux demander leur suppression à <span id="mail-rgpd"></span>. Voir la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>. *</label>
+        </div>
+      </fieldset>
+
+      <input class="cache" id="site-piege" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="bouton" type="submit">Envoyer mon inscription</button>
+      <p id="message" role="alert" aria-live="polite"></p>
+    </form>
+
+    <div id="merci" class="merci masque">
+      <div class="coche-ok">✓</div>
+      <h2>Merci !</h2>
+      <p>Votre inscription est bien enregistrée.<br>
+         Un ministre vous contactera prochainement. Vous pouvez fermer cette page.</p>
+      <p><a href="index.html" class="bouton">Retour à l'accueil</a></p>
+      <p><a href="#" id="autre" style="color:#E3C77E;text-decoration:underline">Inscrire une autre personne</a></p>
+    </div>
+  </main>
+
+  <footer><p class="titre" data-c="devise"></p><p data-c="adresse"></p></footer>
+  <div class="liseret"></div>
+
+<script>
+document.getElementById("mail-rgpd").textContent = LIENS.email;
+document.getElementById("naissance").max = new Date().toISOString().split("T")[0];
+
+const form = document.getElementById("form");
+const bouton = form.querySelector("button[type=submit]");
+const montrer = (id, oui) => document.getElementById(id).classList.toggle("masque", !oui);
+
+function majChamps() {
+  const b = form.baptise.value;
+  montrer("bloc-non", b === "Non");
+  montrer("bloc-oui", b === "Oui");
+  montrer("bloc-servir", form.servir.value === "Oui, je souhaite servir");
+}
+form.addEventListener("change", majChamps);
+majChamps();
+
+function afficherMerci() {
+  form.classList.add("masque");
+  document.querySelector(".formulaire h1").classList.add("masque");
+  document.querySelector(".formulaire .sous").classList.add("masque");
+  document.getElementById("merci").classList.remove("masque");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function afficherFormulaire() {
+  document.getElementById("merci").classList.add("masque");
+  form.classList.remove("masque");
+  document.querySelector(".formulaire h1").classList.remove("masque");
+  document.querySelector(".formulaire .sous").classList.remove("masque");
+  bouton.disabled = false;
+  bouton.textContent = "Envoyer mon inscription";
+  majChamps();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+if (localStorage.getItem("inscrit")) afficherMerci();
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById("message");
+  if (form.site.value || bouton.disabled) return;
+  const d = new FormData(form);
+  d.set("jours", d.getAll("jours").join(", "));
+  bouton.disabled = true;
+  bouton.textContent = "Envoi en cours… ne fermez pas la page";
+  try {
+    const r = await fetch(LIENS.scriptInscription, { method: "POST", body: new URLSearchParams(d) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.erreur || "refus");
+    localStorage.setItem("inscrit", "1");
+    form.reset();
+    msg.textContent = "";
+    afficherMerci();
+  } catch (err) {
+    bouton.disabled = false;
+    bouton.textContent = "Envoyer mon inscription";
+    msg.style.color = "#EF4135";
+    msg.textContent = "Inscription non enregistrée (" + err.message + "). Réessayez ou écrivez-nous à " + LIENS.email + ".";
+  }
+});
+
+document.getElementById("autre").addEventListener("click", (e) => {
+  e.preventDefault();
+  localStorage.removeItem("inscrit");
+  afficherFormulaire();
+});
+</script>
+<script src="site.js"></script>
+</body>
+</html>
+===== END FILE =====
+
+===== FILE: mentions.html =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mentions légales · Spirit Embassy France</title>
+  <meta name="description" content="Mentions légales du site Spirit Embassy France, Sarcelles.">
+  <link rel="canonical" href="https://spiritembassyfrance.fr/mentions.html">
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="liens.js"></script>
+</head>
+<body>
+  <div class="liseret"></div>
+  <header><nav>
+    <a href="index.html" class="logo" data-c="nom"></a>
+    <div class="liens"><a href="index.html">Accueil</a><a href="index.html#cultes">Cultes</a><a href="zoom.html">Zoom</a></div>
+  </nav></header>
+  <main class="texte">
+    <h1>Mentions légales</h1>
+    <div class="alerte">Les champs entre crochets sont à compléter par le responsable légal avant la mise en ligne.</div>
+    <h2>Éditeur du site</h2>
+    <p>Spirit Embassy France, église chrétienne<br>
+    43 avenue de la Division Leclerc, 95200 Sarcelles, France<br>
+    E-mail : media@spiritembassyfrance.fr<br>
+    Statut : [association loi 1901 ou autre]<br>
+    N° RNA ou SIRET : [à compléter]<br>
+    Directeur de la publication : [nom du responsable légal]</p>
+    <h2>Hébergement</h2>
+    <p>[Nom, adresse et site de l'hébergeur : GitHub Pages aujourd'hui, Oracle Cloud après la migration].</p>
+    <h2>Propriété intellectuelle</h2>
+    <p>Les textes, images et logos sont la propriété de Spirit Embassy France, sauf mention contraire. Toute reproduction sans autorisation est interdite.</p>
+    <h2>Église mère</h2>
+    <p>Spirit Embassy France est une branche de l'église mondiale présentée sur <a href="https://www.goodnewsworld.com/" rel="noopener">goodnewsworld.com</a>.</p>
+    <h2>Dons</h2>
+    <p>Les paiements sont traités par PayPal. Ce site ne conserve aucune donnée bancaire.</p>
+  </main>
+  <footer><p class="titre" data-c="devise"></p><p data-c="adresse"></p></footer>
+  <div class="liseret"></div>
+  <script src="site.js"></script>
+</body>
+</html>
+===== END FILE =====
+
+===== FILE: zoom.html =====
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cultes en ligne sur Zoom · Spirit Embassy France</title>
+  <meta name="description" content="Rejoignez nos réunions en ligne : dévotion quotidienne, culte du mardi, cell group et culte du dimanche. Église francophone sur Zoom.">
+  <link rel="canonical" href="https://spiritembassyfrance.fr/zoom.html">
+  <meta property="og:title" content="Cultes en ligne sur Zoom · Spirit Embassy France">
+  <meta property="og:description" content="Dévotion quotidienne, cultes et cell group en ligne, en français.">
+  <meta property="og:url" content="https://spiritembassyfrance.fr/zoom.html">
+  <meta property="og:image" content="https://spiritembassyfrance.fr/logo.png">
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0A0D14">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spirit Embassy France">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script src="liens.js"></script>
+</head>
+<body>
+  <div class="liseret"></div>
+  <header><nav>
+    <a href="index.html" class="logo" data-c="nom"></a>
+    <div class="liens">
+      <a href="index.html">Accueil</a><a href="inscription.html" class="bouton">Je m'inscris</a>
+    </div>
+  </nav></header>
+
+  <main>
+    <section class="formulaire">
+      <h1>Rejoindre sur Zoom</h1>
+      <p class="sous">Mettez cette page en favori : vous y trouverez toujours la réunion du jour.</p>
+    </section>
+    <div class="zoom-liste" id="zoom-liste"></div>
+  </main>
+
+  <footer><p class="titre" data-c="devise"></p><p data-c="adresse"></p></footer>
+  <div class="liseret"></div>
+
+<script>
+const ORDRE = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
+const CODES = { Lundi:"MO", Mardi:"TU", Mercredi:"WE", Jeudi:"TH", Vendredi:"FR", Samedi:"SA", Dimanche:"SU" };
+const esc = s => String(s || "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const urlSure = u => /^https:\/\//.test(u) ? u : "#";
+
+const parts = new Intl.DateTimeFormat("fr-FR", { timeZone:"Europe/Paris", weekday:"long", hour:"2-digit", minute:"2-digit", hour12:false }).formatToParts(new Date());
+const get = t => parts.find(p => p.type === t).value;
+const jourParis = get("weekday").charAt(0).toUpperCase() + get("weekday").slice(1);
+const minutesParis = (+get("hour") % 24) * 60 + +get("minute");
+
+const enDirect = z => {
+  const [h, m] = z.heure.split(":").map(Number);
+  const debut = h * 60 + m;
+  return z.jours.includes(jourParis) && minutesParis >= debut - 10 && minutesParis <= debut + (z.duree || 120);
+};
+
+function lienAppli(z) {
+  const m = /\/j\/(\d+)(?:\?pwd=([^&]+))?/.exec(z.url);
+  if (!m) return "";
+  return "zoommtg://zoom.us/join?confno=" + m[1] + (m[2] ? "&pwd=" + m[2] : "");
+}
+
+function texteJours(jours) {
+  const idx = jours.map(j => ORDRE.indexOf(j)).sort((a, b) => a - b);
+  const suite = idx.length > 2 && idx.every((v, i) => i === 0 || v === idx[i - 1] + 1);
+  const n = idx.map(i => ORDRE[i]);
+  if (suite) return n[0] + " au " + n[n.length - 1].toLowerCase();
+  if (n.length === 1) return n[0];
+  return n.slice(0, -1).join(", ") + " et " + n[n.length - 1].toLowerCase();
+}
+
+function lienCalendrier(z) {
+  const [h, m] = z.heure.split(":").map(Number);
+  const pad = n => String(n).padStart(2, "0");
+  const d = new Date();
+  const diff = (ORDRE.indexOf(z.jours[0]) - ORDRE.indexOf(jourParis) + 7) % 7;
+  d.setDate(d.getDate() + diff);
+  const base = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+  const fin = h * 60 + m + (z.duree || 120);
+  const p = new URLSearchParams({
+    action:"TEMPLATE", text: z.titre + " · " + CONFIG.nom,
+    dates: base + "T" + pad(h) + pad(m) + "00/" + base + "T" + pad(Math.floor(fin / 60) % 24) + pad(fin % 60) + "00",
+    details:"Rejoindre sur Zoom : " + z.url, ctz:"Europe/Paris",
+    recur:"RRULE:FREQ=WEEKLY;BYDAY=" + z.jours.map(j => CODES[j]).join(",")
+  });
+  return "https://calendar.google.com/calendar/render?" + p;
+}
+
+function grandeCarte(z) {
+  const appli = lienAppli(z);
+  return `
+  <div class="zoom-carte aujourdhui">
+    <h2>${esc(z.titre)}${enDirect(z) ? '<span class="badge">En direct</span>' : ""}</h2>
+    <p class="zoom-quand">Aujourd'hui à ${esc(z.heure).replace(":", "h")} (heure de Paris)</p>
+    ${z.id ? `<div class="zoom-ligne"><div><span>ID de réunion</span><br><strong>${esc(z.id)}</strong></div>
+      <button type="button" class="copier" data-t="${esc(z.id)}">Copier</button></div>` : ""}
+    ${z.code ? `<div class="zoom-ligne"><div><span>Code secret</span><br><strong>${esc(z.code)}</strong></div>
+      <button type="button" class="copier" data-t="${esc(z.code)}">Copier</button></div>` : ""}
+    ${z.tel ? `<div class="zoom-ligne"><div><span>Rejoindre par téléphone</span><br>
+      <strong><a href="tel:${esc(z.tel.replace(/[^+0-9]/g, ""))}">${esc(z.tel)}</a></strong></div></div>` : ""}
+    <div class="zoom-actions">
+      <a class="bouton" href="${esc(urlSure(z.url))}" target="_blank" rel="noopener">Rejoindre sur Zoom</a>
+      <a class="bouton bouton-vide" href="${esc(lienCalendrier(z))}" target="_blank" rel="noopener">Ajouter au calendrier</a>
+    </div>
+    ${appli ? `<a class="appli" href="${esc(appli)}">Ouvrir directement l'application Zoom</a>` : ""}
+  </div>`;
+}
+
+function petiteCarte(z) {
+  return `
+  <div class="zoom-petite">
+    <div>
+      <h3>${esc(z.titre)}</h3>
+      <p>${esc(texteJours(z.jours))} · ${esc(z.heure).replace(":", "h")}</p>
+    </div>
+    <a class="bouton" href="${esc(urlSure(z.url))}" target="_blank" rel="noopener">Rejoindre</a>
+  </div>`;
+}
+
+const parHeure = (a, b) => a.heure.localeCompare(b.heure);
+const duJour = LIENS.zoom.filter(z => z.jours.includes(jourParis)).sort(parHeure);
+const autres = LIENS.zoom.filter(z => !z.jours.includes(jourParis))
+  .sort((a, b) => ORDRE.indexOf(a.jours[0]) - ORDRE.indexOf(b.jours[0]));
+
+let html = `<h2 class="zoom-titre">Aujourd'hui · ${esc(jourParis)}</h2>`;
+html += duJour.length ? duJour.map(grandeCarte).join("")
+                      : `<p class="aucune">Pas de réunion aujourd'hui. Voyez les autres réunions ci-dessous.</p>`;
+if (autres.length) {
+  html += `<h2 class="zoom-titre">Nos autres réunions</h2>` + autres.map(petiteCarte).join("");
+}
+document.getElementById("zoom-liste").innerHTML = html;
+
+document.addEventListener("click", e => {
+  const b = e.target.closest(".copier");
+  if (!b) return;
+  const fait = () => { b.textContent = "Copié ✓"; setTimeout(() => b.textContent = "Copier", 1800); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(b.dataset.t).then(fait).catch(() => {});
+  } else {
+    const t = document.createElement("textarea");
+    t.value = b.dataset.t; document.body.appendChild(t); t.select();
+    try { document.execCommand("copy"); fait(); } catch (x) {}
+    t.remove();
+  }
+});
+</script>
+<script src="site.js"></script>
+</body>
+</html>
+===== END FILE =====
+
+===== FILE: style - Copie.css =====
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;600&display=swap");
+
+:root {
+  --nuit:#0E1530; --clair:#16203F; --profond:#0A1024;
+  --or:#E9B949; --or2:#F3DBA0;
+  --gris:#AEB8CC; --texte:#F1F0EC; --bord:#2A3560;
+  --ombre:0 20px 50px -28px rgba(0,0,0,.85);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--nuit); color:var(--texte); font-family:"Manrope",sans-serif; line-height:1.6; overflow-x:hidden; overflow-wrap:break-word; }
+img, svg, video { max-width:100%; height:auto; }
+a { color:inherit; }
+h1,h2,h3,.titre { font-family:"Cormorant Garamond",serif; margin:0; }
+
+.liseret { height:4px; background:linear-gradient(90deg,#0B3382 0 33.3%,#F3F2EE 33.3% 66.6%,#C21821 66.6% 100%); }
+
+header { border-bottom:1px solid var(--bord); }
+nav { max-width:1100px; margin:auto; padding:16px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+nav .logo { font-family:"Cormorant Garamond",serif; font-size:26px; font-weight:600; color:var(--or); text-decoration:none; display:flex; align-items:center; gap:10px; }
+nav .liens { display:flex; gap:22px; align-items:center; flex-wrap:wrap; font-size:14px; }
+nav .liens a { text-decoration:none; display:inline-flex; align-items:center; min-height:44px; padding:0 4px; color:var(--gris); }
+nav .liens a:hover { color:var(--or); }
+nav .liens a.bouton { color:var(--nuit); padding:12px 28px; }
+
+.logo-img { width:48px; height:48px; border-radius:50%; flex:none;
+  background:url("logo.png") 50% 8% / 205% auto no-repeat #000; }
+
+.bouton { display:inline-block; background:var(--or); color:var(--nuit)!important; padding:12px 28px; border-radius:999px; font-weight:600; text-decoration:none; text-align:center; }
+.bouton:hover { background:var(--or2); }
+.bouton-vide { background:none; border:1px solid var(--bord); color:var(--texte)!important; }
+.bouton-vide:hover { background:rgba(233,185,73,.08); border-color:var(--or); color:var(--or)!important; }
+
+.langue { background:none; border:1px solid var(--bord); color:var(--gris); border-radius:999px;
+  padding:6px 14px; min-height:44px; cursor:pointer; font:inherit; font-size:13px; font-weight:600; }
+.langue:hover { border-color:var(--or); color:var(--or); }
+
+.hero { position:relative; isolation:isolate; overflow:hidden; max-width:800px; margin:auto; padding:80px 24px; text-align:center; }
+.hero::before { content:""; position:absolute; z-index:-1; pointer-events:none; top:-9rem; left:50%;
+  width:30rem; height:30rem; transform:translateX(-50%); border-radius:50%;
+  background:rgba(233,185,73,.10); filter:blur(64px); }
+.hero::after { content:""; position:absolute; z-index:-1; pointer-events:none; top:2rem; left:50%;
+  width:40rem; height:24rem; transform:translateX(-50%); border-radius:50%;
+  background:rgba(60,90,200,.14); filter:blur(80px); }
+.hero-logo { width:190px; height:190px; border-radius:50%; margin:0 auto 14px;
+  background:url("logo.png") 50% 8% / 205% auto no-repeat #000;
+  box-shadow:0 0 0 2px rgba(233,185,73,.45), 0 0 60px -15px rgba(233,185,73,.45); }
+.devise { color:var(--or); letter-spacing:.3em; text-transform:uppercase; font-size:14px; margin-top:24px; }
+.hero h1 { font-size:clamp(38px,8vw,72px); font-weight:700; margin-top:12px; }
+.theme { font-family:"Cormorant Garamond",serif; font-size:32px; color:var(--or2); margin:20px 0 0; }
+.theme-en { color:var(--gris); font-style:italic; margin:0; }
+.hero .intro { max-width:600px; margin:28px auto; color:#cdd5e6; }
+.boutons { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-top:30px; }
+
+.piliers { max-width:1100px; margin:auto; padding:0 24px; display:grid; gap:24px; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); }
+.carte { background:var(--clair); border:1px solid var(--bord); border-radius:16px; padding:24px; margin-bottom:16px; box-shadow:var(--ombre); }
+.piliers .carte { margin:0; padding:32px; }
+.piliers h2 { color:var(--texte); font-size:32px; }
+.carte-titre { font-family:"Cormorant Garamond",serif; font-size:24px; color:var(--or); margin:0; }
+
+section.centre { max-width:720px; margin:90px auto 0; padding:0 24px; }
+section.centre h2 { text-align:center; font-size:40px; margin-bottom:24px; }
+.appel { text-align:center; background:var(--clair); border:1px solid var(--bord); border-radius:16px; padding:48px 24px; box-shadow:var(--ombre); }
+
+footer { margin-top:90px; background:var(--profond); border-top:1px solid var(--bord); padding:40px 24px; text-align:center; font-size:14px; color:var(--gris); }
+footer .titre { font-size:22px; color:var(--or); }
+footer a { text-decoration:underline; }
+footer .legal { margin-top:10px; font-size:13px; }
+footer .legal a { margin:0 4px; display:inline-block; min-height:32px; }
+
+/* Formulaire */
+.formulaire { max-width:720px; margin:60px auto 0; padding:0 24px; }
+.formulaire h1 { text-align:center; font-size:44px; }
+.formulaire .sous { text-align:center; color:var(--gris); margin-bottom:30px; }
+fieldset { border:1px solid var(--bord); border-radius:16px; padding:20px 24px; margin:0 0 20px; background:var(--clair); min-width:0; box-shadow:var(--ombre); }
+legend { font-family:"Cormorant Garamond",serif; font-size:24px; color:var(--or); padding:0 8px; }
+.ligne { display:grid; gap:16px; grid-template-columns:1fr 1fr; }
+label { display:block; font-size:14px; margin:12px 0 4px; color:#cdd5e6; }
+input, select, textarea { width:100%; padding:12px; min-height:44px; border-radius:10px; border:1px solid var(--bord); background:var(--profond); color:#fff; font:inherit; font-size:16px; }
+input::placeholder, textarea::placeholder { color:#7f8aa6; }
+input:focus, select:focus, textarea:focus { outline:2px solid var(--or); }
+input[type="checkbox"], input[type="radio"] { accent-color:var(--or); }
+.coche { display:flex; gap:10px; align-items:flex-start; }
+.coche input { width:22px; height:22px; min-height:0; margin-top:4px; flex:none; }
+.coche a { color:var(--or2); }
+.jours { display:flex; flex-wrap:wrap; gap:6px 14px; }
+.jours label { display:flex; gap:8px; align-items:center; margin:0; min-height:44px; }
+.jours input { width:22px; height:22px; min-height:0; }
+.tel { display:grid; grid-template-columns:130px 1fr; gap:10px; }
+button.bouton { border:0; cursor:pointer; font:inherit; font-weight:600; width:100%; font-size:17px; min-height:48px; }
+button.bouton:disabled { opacity:.6; cursor:wait; }
+#message { text-align:center; margin-top:16px; font-weight:600; min-height:1.5em; }
+.cache { position:absolute; left:-9999px; }
+.masque { display:none; }
+
+.merci { max-width:720px; margin:60px auto 0; padding:48px 24px; text-align:center;
+  background:var(--clair); border:1px solid var(--bord); border-radius:16px; box-shadow:var(--ombre); }
+.merci .coche-ok { width:72px; height:72px; margin:0 auto 16px; border-radius:50%;
+  background:var(--or); color:var(--nuit); font-size:44px; line-height:72px; font-weight:700; }
+.merci h2 { font-size:40px; color:var(--or); }
+.merci p { color:#cdd5e6; }
+
+/* Page Zoom */
+.zoom-liste { max-width:720px; margin:30px auto 0; padding:0 24px; }
+.zoom-titre { font-family:"Cormorant Garamond",serif; font-size:30px; color:var(--or2); margin:36px 0 14px; }
+.zoom-carte { background:var(--clair); border:1px solid var(--bord); border-radius:16px; padding:28px; margin-bottom:20px; box-shadow:var(--ombre); }
+.zoom-carte.aujourdhui { border:1px solid var(--or); box-shadow:0 0 40px -12px rgba(233,185,73,.35); }
+.zoom-carte h2 { color:var(--or); font-size:30px; }
+.zoom-quand { color:#cdd5e6; margin:4px 0 18px; }
+.badge { display:inline-block; background:#C21821; color:#fff; font-size:12px; font-weight:600; padding:2px 10px; border-radius:999px; margin-left:8px; vertical-align:middle; }
+.zoom-ligne { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--bord); flex-wrap:wrap; }
+.zoom-ligne span { color:var(--gris); font-size:14px; }
+.zoom-ligne strong { font-size:17px; }
+.copier { background:none; border:1px solid var(--bord); color:var(--or); padding:6px 14px; min-height:44px; border-radius:999px; cursor:pointer; font:inherit; font-size:13px; width:auto; }
+.copier:hover { border-color:var(--or); background:rgba(233,185,73,.08); }
+.zoom-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:20px; }
+.zoom-actions .bouton { flex:1; text-align:center; min-width:min(180px,100%); }
+.aucune { color:var(--gris); font-style:italic; }
+.zoom-petite { background:var(--clair); border:1px solid var(--bord); border-radius:14px; padding:18px 22px; margin-bottom:12px; display:flex; flex-direction:row; justify-content:space-between; align-items:center; gap:12px; flex-wrap:nowrap; box-shadow:var(--ombre); }
+.zoom-petite > div { min-width:0; flex:1; }
+.zoom-petite h3 { color:var(--or); font-size:22px; }
+.zoom-petite p { margin:2px 0 0; color:var(--gris); font-size:14px; }
+.zoom-petite .bouton { flex:none; width:auto; white-space:nowrap; padding:9px 20px; font-size:14px; }
+.appli { display:block; text-align:center; margin-top:12px; font-size:13px; color:var(--or2); padding:10px 0; }
+
+/* Dons */
+.dons { max-width:900px; margin:30px auto 0; padding:0 24px; display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); }
+.don-carte { background:var(--clair); border:1px solid var(--bord); border-radius:16px; padding:26px; text-align:center; box-shadow:var(--ombre); }
+.don-carte h2 { color:var(--or); font-size:28px; }
+.don-carte p { color:#cdd5e6; font-size:14px; min-height:60px; }
+.don-carte.partenaire { border:1px solid var(--or); }
+.verset { max-width:640px; margin:0 auto; text-align:center; font-family:"Cormorant Garamond",serif; font-size:22px; font-style:italic; color:var(--or2); padding:0 24px; }
+.securite { text-align:center; color:var(--gris); font-size:13px; margin-top:28px; }
+
+/* Galerie */
+.carrousel { position:relative; max-width:900px; margin:30px auto 0; overflow:hidden; border-radius:16px; border:1px solid var(--bord); background:var(--profond); touch-action:pan-y; }
+.piste { display:flex; transition:transform .6s ease; }
+.diapo { min-width:100%; position:relative; }
+.diapo img { width:100%; height:520px; object-fit:cover; display:block; }
+.legende { position:absolute; left:0; right:0; bottom:0; padding:40px 20px 16px; background:linear-gradient(transparent,rgba(10,16,36,.92)); }
+.legende strong { font-family:"Cormorant Garamond",serif; font-size:26px; color:var(--or2); display:block; }
+.fleche { position:absolute; top:50%; transform:translateY(-50%); background:rgba(10,16,36,.7); color:var(--or); border:1px solid var(--or); width:44px; height:44px; border-radius:50%; font-size:22px; cursor:pointer; padding:0; }
+.fleche.g { left:12px; } .fleche.d { right:12px; }
+.points { display:flex; justify-content:center; gap:4px; padding:6px; }
+.points span { width:26px; height:26px; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+.points span::before { content:""; width:10px; height:10px; border-radius:50%; background:#6b7a93; }
+.points span.actif::before { background:var(--or); }
+
+/* Pages texte */
+.texte { max-width:760px; margin:50px auto 0; padding:0 24px; }
+.texte h1 { font-size:42px; margin-bottom:8px; }
+.texte h2 { font-size:28px; color:var(--or); margin:30px 0 8px; }
+.texte p, .texte li { color:#d5dbe8; }
+.texte a { color:var(--or2); }
+.texte .alerte { background:var(--clair); border:1px solid #C21821; border-radius:12px; padding:14px 18px; margin:20px 0; }
+
+/* Contact / événements */
+.evt { background:var(--clair); border:1px solid var(--bord); border-radius:16px; padding:22px; margin-bottom:16px; box-shadow:var(--ombre); }
+.evt h3 { font-size:26px; color:var(--or); }
+.evt .quand { color:var(--or2); margin:4px 0 8px; }
+.evt .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+.evt .actions .bouton { padding:9px 18px; font-size:14px; }
+#appareil { font-size:13px; margin:6px 0 0; }
+
+/* Réseaux */
+.suivre { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr)); gap:12px; }
+.suivre .bouton { text-align:center; width:100%; min-width:0; overflow-wrap:anywhere; }
+
+/* Accessibilité */
+.skip { position:absolute; left:-9999px; top:8px; background:var(--or); color:var(--nuit); padding:10px 16px; border-radius:8px; z-index:99; }
+.skip:focus { left:8px; }
+:focus-visible { outline:3px solid var(--or2); outline-offset:2px; }
+
+/* Tablettes et téléphones */
+@media (max-width:700px) {
+  nav { justify-content:center; padding:12px 16px; }
+  nav .logo { font-size:22px; }
+  nav .liens { gap:4px 12px; justify-content:center; }
+  .ligne { grid-template-columns:1fr; gap:0; }
+  .tel { grid-template-columns:110px 1fr; }
+  .hero { padding:44px 18px; }
+  .hero-logo { width:150px; height:150px; }
+  .devise { letter-spacing:.2em; }
+  .theme { font-size:26px; }
+  .boutons { flex-direction:column; align-items:stretch; }
+  .formulaire, .zoom-liste, .texte { padding:0 16px; }
+  .formulaire h1 { font-size:34px; }
+  fieldset { padding:16px; }
+  .zoom-carte { padding:20px; }
+  .zoom-petite { padding:14px 16px; }
+  .zoom-petite h3 { font-size:19px; }
+  .zoom-actions .bouton { flex-basis:100%; }
+  .diapo img { height:300px; }
+  .legende strong { font-size:20px; }
+  section.centre { margin-top:60px; padding:0 16px; }
+  section.centre h2 { font-size:32px; }
+  .texte h1 { font-size:34px; }
+  footer { margin-top:60px; }
+}
+@media (max-width:380px) {
+  .tel { grid-template-columns:1fr; }
+  nav .logo { font-size:20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition:none !important; animation:none !important; scroll-behavior:auto !important; }
+}
+===== END FILE =====
+
+===== FILE: style.css =====
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap");
+
+:root {
+  color-scheme: dark;
+
+  /* Palette du modèle */
+  --background:#0A0D14;
+  --foreground:#F3F2EE;
+  --card:#12161E;
+  --primary:#F7B828;
+  --primary-foreground:#10131E;
+  --gold-soft:#F7DB98;
+  --muted:#1E222C;
+  --muted-foreground:#A3A8B1;
+  --border:#2E333D;
+  --france-blue:#0B3382;
+  --france-red:#C21821;
+
+  /* Anciens noms de variables, redirigés vers la nouvelle palette */
+  --nuit:var(--background);
+  --clair:var(--card);
+  --profond:var(--background);
+  --or:var(--primary);
+  --or2:var(--gold-soft);
+  --gris:var(--muted-foreground);
+  --texte:var(--foreground);
+  --bord:var(--border);
+  --ombre:0 24px 60px -30px rgba(0,0,0,.9);
+  --texte-doux:#C9CCD3;
+
+  --radius:.5rem;
+}
+
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body { margin:0; min-height:100vh; background:var(--background); color:var(--foreground); font-family:"Manrope",system-ui,sans-serif; line-height:1.65; overflow-x:hidden; overflow-wrap:break-word; -webkit-font-smoothing:antialiased; }
+::selection { background:var(--primary); color:var(--primary-foreground); }
+img, svg, video { max-width:100%; height:auto; }
+a { color:inherit; }
+h1,h2,h3,.titre { font-family:"Cormorant Garamond",Georgia,serif; margin:0; letter-spacing:-.01em; line-height:1.15; }
+
+/* Liseret tricolore, plus fin et discret */
+.liseret { height:2px; opacity:.7; background:linear-gradient(90deg,var(--france-blue) 0 33.33%,var(--foreground) 33.33% 66.66%,var(--france-red) 66.66% 100%); }
+
+/* En-tête fixe */
+header { position:sticky; top:0; z-index:50; background:rgba(10,13,20,.85); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+nav { max-width:72rem; margin:auto; padding:12px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+nav .logo { font-family:"Cormorant Garamond",Georgia,serif; font-size:1.4rem; font-weight:600; color:var(--foreground); text-decoration:none; display:flex; align-items:center; gap:10px; }
+nav .liens { display:flex; gap:24px; align-items:center; flex-wrap:wrap; font-size:.875rem; }
+nav .liens a { text-decoration:none; display:inline-flex; align-items:center; min-height:44px; padding:0 4px; color:var(--muted-foreground); }
+nav .liens a:hover { color:var(--primary); }
+nav .liens a.bouton { color:var(--primary-foreground); padding:10px 20px; }
+nav .liens a.bouton:hover { color:var(--primary-foreground); }
+
+.logo-img { width:48px; height:48px; border-radius:50%; flex:none;
+  background:url("logo.png") 50% 8% / 205% auto no-repeat #000; }
+
+/* Boutons */
+.bouton { display:inline-flex; align-items:center; justify-content:center; background:var(--primary); color:var(--primary-foreground)!important; padding:.7rem 1.25rem; min-height:2.75rem; border:1px solid transparent; border-radius:var(--radius); font-size:.875rem; font-weight:600; line-height:1.4; text-decoration:none; text-align:center; cursor:pointer; transition:background-color .16s, border-color .16s, color .16s; }
+.bouton:hover { background:var(--gold-soft); }
+.bouton-vide { background:transparent; border:1px solid var(--border); color:var(--foreground)!important; }
+.bouton-vide:hover { background:var(--muted); border-color:var(--primary); color:var(--primary)!important; }
+
+.langue { background:none; border:1px solid var(--border); color:var(--muted-foreground); border-radius:var(--radius);
+  padding:6px 14px; min-height:44px; cursor:pointer; font:inherit; font-size:13px; font-weight:600; }
+.langue:hover { border-color:var(--primary); color:var(--primary); }
+
+/* Hero : seulement un halo doré */
+.hero { position:relative; isolation:isolate; overflow:hidden; max-width:800px; margin:auto; padding:clamp(4rem,8vw,6rem) 24px; text-align:center; }
+.hero::before { content:""; position:absolute; z-index:-1; pointer-events:none; top:-10rem; left:50%;
+  width:32.5rem; height:32.5rem; transform:translateX(-50%); border-radius:50%;
+  background:rgba(247,184,40,.10); filter:blur(64px); }
+.hero::after { content:none; }
+.hero-logo { width:190px; height:190px; border-radius:50%; margin:0 auto 14px;
+  background:url("logo.png") 50% 8% / 205% auto no-repeat #000;
+  box-shadow:0 0 0 2px rgba(247,184,40,.45), 0 0 80px -20px rgba(247,184,40,.45); }
+.devise { color:var(--primary); letter-spacing:.32em; text-transform:uppercase; font-size:.78rem; margin-top:24px; }
+.hero h1 { font-size:clamp(2.8rem,7vw,4.5rem); font-weight:600; margin-top:12px; }
+.theme { font-family:"Cormorant Garamond",Georgia,serif; font-size:32px; color:var(--primary); margin:20px 0 0; }
+.theme-en { color:var(--muted-foreground); font-style:italic; margin:0; }
+.hero .intro { max-width:36rem; margin:28px auto; color:var(--muted-foreground); }
+.boutons { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:30px; }
+
+/* Cartes */
+.piliers { max-width:72rem; margin:auto; padding:0 24px; display:grid; gap:24px; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); }
+.carte { background:var(--card); border:1px solid var(--border); border-radius:.75rem; padding:24px; margin-bottom:16px; box-shadow:var(--ombre); min-width:0; }
+.carte p { color:var(--muted-foreground); }
+.piliers .carte { margin:0; padding:32px; }
+.piliers h2 { color:var(--foreground); font-size:2rem; margin-bottom:.75rem; }
+.carte-titre { font-family:"Cormorant Garamond",Georgia,serif; font-size:24px; color:var(--primary); margin:0; }
+
+section.centre { max-width:720px; margin:90px auto 0; padding:0 24px; }
+section.centre h2 { text-align:center; font-size:clamp(2rem,4vw,2.5rem); margin-bottom:24px; }
+.appel { text-align:center; background:var(--card); border:1px solid var(--border); border-radius:1rem; padding:48px 24px; box-shadow:var(--ombre); }
+.appel p { color:var(--muted-foreground); }
+
+/* Pied de page */
+footer { margin-top:90px; background:var(--background); border-top:1px solid var(--border); padding:3rem 24px; text-align:center; font-size:.875rem; color:var(--muted-foreground); }
+footer .titre { font-size:22px; color:var(--primary); }
+footer a { text-decoration:underline; text-underline-offset:.2em; }
+footer a:hover { color:var(--gold-soft); }
+footer p { margin:0 0 .5rem; }
+footer .legal { margin-top:10px; font-size:13px; }
+footer .legal a { margin:0 4px; display:inline-block; min-height:32px; }
+
+/* Formulaire */
+.formulaire { max-width:720px; margin:60px auto 0; padding:0 24px; }
+.formulaire h1 { text-align:center; font-size:clamp(2.4rem,5vw,3.2rem); }
+.formulaire .sous { text-align:center; color:var(--muted-foreground); margin-bottom:30px; }
+fieldset { border:1px solid var(--border); border-radius:.75rem; padding:20px 24px; margin:0 0 20px; background:var(--card); min-width:0; box-shadow:var(--ombre); }
+legend { font-family:"Cormorant Garamond",Georgia,serif; font-size:24px; color:var(--primary); padding:0 8px; font-weight:600; }
+.ligne { display:grid; gap:16px; grid-template-columns:1fr 1fr; }
+label { display:block; font-size:.875rem; font-weight:500; margin:12px 0 4px; color:var(--texte-doux); }
+input, select, textarea { width:100%; padding:.75rem; min-height:44px; border-radius:var(--radius); border:1px solid var(--border); background:var(--background); color:var(--foreground); font:inherit; font-size:16px; }
+input::placeholder, textarea::placeholder { color:var(--muted-foreground); }
+input:focus, select:focus, textarea:focus { outline:2px solid var(--primary); outline-offset:1px; }
+input[type="checkbox"], input[type="radio"] { accent-color:var(--primary); }
+.coche { display:flex; gap:10px; align-items:flex-start; }
+.coche input { width:22px; height:22px; min-height:0; margin-top:4px; flex:none; }
+.coche a { color:var(--gold-soft); }
+.jours { display:flex; flex-wrap:wrap; gap:6px 14px; }
+.jours label { display:flex; gap:8px; align-items:center; margin:0; min-height:44px; }
+.jours input { width:22px; height:22px; min-height:0; }
+.tel { display:grid; grid-template-columns:130px 1fr; gap:10px; }
+button.bouton { border:1px solid transparent; cursor:pointer; font:inherit; font-weight:600; width:100%; font-size:1rem; min-height:48px; }
+button.bouton:disabled { opacity:.5; cursor:wait; }
+#message { text-align:center; margin-top:16px; font-weight:600; min-height:1.5em; }
+.cache { position:absolute; left:-9999px; }
+.masque { display:none; }
+
+.merci { max-width:720px; margin:60px auto 0; padding:48px 24px; text-align:center;
+  background:var(--card); border:1px solid var(--border); border-radius:1rem; box-shadow:var(--ombre); }
+.merci .coche-ok { width:72px; height:72px; margin:0 auto 16px; border-radius:50%;
+  background:var(--primary); color:var(--primary-foreground); font-size:44px; line-height:72px; font-weight:700; }
+.merci h2 { font-size:40px; color:var(--primary); }
+.merci p { color:var(--muted-foreground); }
+
+/* Page Zoom */
+.zoom-liste { max-width:720px; margin:30px auto 0; padding:0 24px; }
+.zoom-titre { font-family:"Cormorant Garamond",Georgia,serif; font-size:30px; color:var(--gold-soft); margin:36px 0 14px; }
+.zoom-carte { background:var(--card); border:1px solid var(--border); border-radius:.75rem; padding:28px; margin-bottom:20px; box-shadow:var(--ombre); }
+.zoom-carte.aujourdhui { border:1px solid var(--primary); box-shadow:0 0 80px -20px rgba(247,184,40,.45); }
+.zoom-carte h2 { color:var(--primary); font-size:30px; }
+.zoom-quand { color:var(--texte-doux); margin:4px 0 18px; }
+.badge { display:inline-block; background:var(--france-red); color:#fff; font-size:12px; font-weight:600; padding:2px 10px; border-radius:999px; margin-left:8px; vertical-align:middle; }
+.zoom-ligne { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--border); flex-wrap:wrap; }
+.zoom-ligne span { color:var(--muted-foreground); font-size:14px; }
+.zoom-ligne strong { font-size:17px; }
+.zoom-ligne a { color:var(--primary); }
+.copier { background:none; border:1px solid var(--border); color:var(--primary); padding:6px 14px; min-height:44px; border-radius:var(--radius); cursor:pointer; font:inherit; font-size:13px; width:auto; transition:background-color .16s, border-color .16s; }
+.copier:hover { border-color:var(--primary); background:var(--muted); }
+.zoom-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:20px; }
+.zoom-actions .bouton { flex:1; text-align:center; min-width:min(180px,100%); }
+.aucune { color:var(--muted-foreground); font-style:italic; }
+.zoom-petite { background:var(--card); border:1px solid var(--border); border-radius:.75rem; padding:18px 22px; margin-bottom:12px; display:flex; flex-direction:row; justify-content:space-between; align-items:center; gap:12px; flex-wrap:nowrap; box-shadow:var(--ombre); }
+.zoom-petite > div { min-width:0; flex:1; }
+.zoom-petite h3 { color:var(--primary); font-size:22px; }
+.zoom-petite p { margin:2px 0 0; color:var(--muted-foreground); font-size:14px; }
+.zoom-petite .bouton { flex:none; width:auto; white-space:nowrap; padding:9px 20px; font-size:14px; }
+.appli { display:block; text-align:center; margin-top:12px; font-size:13px; color:var(--gold-soft); padding:10px 0; }
+
+/* Dons */
+.dons { max-width:900px; margin:30px auto 0; padding:0 24px; display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); }
+.don-carte { background:var(--card); border:1px solid var(--border); border-radius:.75rem; padding:26px; text-align:center; box-shadow:var(--ombre); }
+.don-carte h2 { color:var(--primary); font-size:28px; }
+.don-carte p { color:var(--muted-foreground); font-size:14px; min-height:60px; }
+.don-carte.partenaire { border:1px solid var(--primary); box-shadow:0 0 80px -30px rgba(247,184,40,.45); }
+.verset { max-width:640px; margin:0 auto; text-align:center; font-family:"Cormorant Garamond",Georgia,serif; font-size:22px; font-style:italic; color:var(--gold-soft); padding:0 24px; }
+.securite { text-align:center; color:var(--muted-foreground); font-size:13px; margin-top:28px; }
+
+/* Galerie */
+.carrousel { position:relative; max-width:900px; margin:30px auto 0; overflow:hidden; border-radius:.75rem; border:1px solid var(--border); background:var(--card); touch-action:pan-y; }
+.piste { display:flex; transition:transform .6s ease; }
+.diapo { min-width:100%; position:relative; }
+.diapo img { width:100%; height:520px; object-fit:cover; display:block; }
+.legende { position:absolute; left:0; right:0; bottom:0; padding:40px 20px 16px; background:linear-gradient(transparent,rgba(10,13,20,.92)); }
+.legende strong { font-family:"Cormorant Garamond",Georgia,serif; font-size:26px; color:var(--gold-soft); display:block; }
+.fleche { position:absolute; top:50%; transform:translateY(-50%); background:rgba(10,13,20,.7); color:var(--primary); border:1px solid var(--primary); width:44px; height:44px; border-radius:50%; font-size:22px; cursor:pointer; padding:0; }
+.fleche:hover { background:var(--primary); color:var(--primary-foreground); }
+.fleche.g { left:12px; } .fleche.d { right:12px; }
+.points { display:flex; justify-content:center; gap:4px; padding:6px; }
+.points span { width:26px; height:26px; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+.points span::before { content:""; width:10px; height:10px; border-radius:50%; background:var(--border); }
+.points span.actif::before { background:var(--primary); }
+
+/* Pages texte */
+.texte { max-width:760px; margin:50px auto 0; padding:0 24px; }
+.texte h1 { font-size:clamp(2.4rem,5vw,3rem); margin-bottom:8px; }
+.texte h2 { font-size:28px; color:var(--primary); margin:30px 0 8px; }
+.texte p, .texte li { color:var(--texte-doux); }
+.texte a { color:var(--primary); }
+.texte a:hover { color:var(--gold-soft); }
+.texte .alerte { background:var(--card); border:1px solid var(--border); border-left:3px solid var(--primary); border-radius:var(--radius); padding:14px 18px; margin:20px 0; }
+
+/* Contact / événements */
+.evt { background:var(--card); border:1px solid var(--border); border-radius:.75rem; padding:22px; margin-bottom:16px; box-shadow:var(--ombre); }
+.evt h3 { font-size:26px; color:var(--primary); }
+.evt .quand { color:var(--gold-soft); margin:4px 0 8px; }
+.evt .lieu { color:var(--muted-foreground); }
+.evt .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+.evt .actions .bouton { padding:9px 18px; font-size:14px; }
+#appareil { font-size:13px; margin:6px 0 0; }
+
+/* Réseaux */
+.suivre { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr)); gap:12px; }
+.suivre .bouton { text-align:center; width:100%; min-width:0; overflow-wrap:anywhere; }
+
+/* Accessibilité */
+.skip { position:absolute; left:-9999px; top:8px; background:var(--primary); color:var(--primary-foreground); padding:10px 16px; border-radius:var(--radius); z-index:99; }
+.skip:focus { left:8px; }
+:focus-visible { outline:2px solid var(--primary); outline-offset:4px; }
+
+/* Tablettes et téléphones */
+@media (max-width:700px) {
+  nav { justify-content:center; padding:12px 16px; }
+  nav .logo { font-size:1.25rem; }
+  nav .liens { gap:4px 14px; justify-content:center; }
+  .ligne { grid-template-columns:1fr; gap:0; }
+  .tel { grid-template-columns:110px 1fr; }
+  .hero { padding:44px 18px; }
+  .hero-logo { width:150px; height:150px; }
+  .devise { letter-spacing:.2em; }
+  .theme { font-size:26px; }
+  .boutons { flex-direction:column; align-items:stretch; }
+  .formulaire, .zoom-liste, .texte { padding:0 16px; }
+  fieldset { padding:16px; }
+  .zoom-carte { padding:20px; }
+  .zoom-petite { padding:14px 16px; }
+  .zoom-petite h3 { font-size:19px; }
+  .zoom-actions .bouton { flex-basis:100%; }
+  .diapo img { height:300px; }
+  .legende strong { font-size:20px; }
+  section.centre { margin-top:60px; padding:0 16px; }
+  section.centre h2 { font-size:2rem; }
+  footer { margin-top:60px; }
+}
+@media (max-width:380px) {
+  .tel { grid-template-columns:1fr; }
+  nav .logo { font-size:1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition:none !important; animation:none !important; scroll-behavior:auto !important; }
+}
+===== END FILE =====
+
+===== FILE: config.js =====
+const CONFIG = {
+  nom: "Spirit Embassy France",
+  devise: "Superior Spirit",
+  theme: "L'année de l'huile étrange",
+  themeEn: "The Year of Strange Oil",
+  adresse: "43 avenue de la Division Leclerc, 95200 Sarcelles",
+  instagram: "https://www.instagram.com/spiritembassyparisofficial",
+  instagramNom: "@spiritembassyparisofficial",
+  egliseMere: "https://www.goodnewsworld.com/",
+  email: "media@spiritembassyfrance.fr",
+  cultes: [
+    { jour: "Mardi", titre: "Culte de milieu de semaine", lieu: "Sur place à Sarcelles et sur Zoom" },
+    { jour: "Mercredi", titre: "Culte d'enseignement", lieu: "Sur Zoom" }
+  ],
+  // debut / fin : AAAA-MM-JJTHH:MM (heure de Paris). "en" est optionnel.
+    evenements: [
+    { debut: "2026-12-31T21:00", fin: "2026-12-31T23:59",
+      fr: "Exodus Night · Exodus Season 2026", en: "Exodus Night · Exodus Season 2026",
+      lieu: "Iconic Harare Hippodrome, Harare, Zimbabwe (en direct sur les plateformes GoodNewsWorld)" }
+  ],
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("[data-c]").forEach(el => {
+    el.textContent = CONFIG[el.dataset.c];
+  });
+  document.querySelectorAll("[data-href]").forEach(el => {
+    el.href = CONFIG[el.dataset.href];
+  });
+  const liste = document.getElementById("cultes-liste");
+  if (liste) {
+    liste.innerHTML = CONFIG.cultes.map(c =>
+      `<div class="carte"><p class="carte-titre">${c.jour} · ${c.titre}</p><p>${c.lieu}</p></div>`
+    ).join("");
+  }
+});
+===== END FILE =====
+
+===== FILE: liens.js =====
+const LIENS = {
+  // Adresse du script Google (inscriptions et contact)
+  scriptInscription: "https://script.google.com/macros/s/AKfycbz21cxGe006vkPmWjlXN4ftsw-BXMZdkoHN1dhAT88Z_0tE-iZHhZnkEK_1jaP3UD1CWA/exec",
+
+  // Adresse du tableau de bord (Espace responsables)
+  scriptTableau: "https://script.google.com/a/macros/spiritembassyfrance.fr/s/AKfycbziRUp7qdo3U4zY4RjIX9rzQkODECO3JfqNAPPfmo5gGUsgj3G2xCjIBrWaDVDdsvXXZA/exec",
+
+  // Adresse du script public "Site" (lit les onglets Site et Cultes). A remplir.
+  scriptSite: "https://script.google.com/macros/s/AKfycbzDu7uIIvrkWDYGeNFZSp6YZOFUYLYU4hZYSOQo-FKfDyI6f7aQXBQW8C2tuUYpxg0W/exec",
+
+  // Dossier Drive des photos : adresse du script galerie
+  scriptGalerie: "https://script.google.com/macros/s/AKfycbyTWhCcYbgdw4w2o8HHX5Dj3wnqnOBxY_syAn28zdJoteYJIL6669oyTWKeEsZ8kWA9Sg/exec",
+
+  // true = les visiteurs de la page d'accueil voient la page "en construction"
+  enConstruction: true,
+
+  instagram: "https://www.instagram.com/spiritembassyparisofficial",
+  eonchat: "https://eonchat.online/app/u/spiritembassyparis",
+  egliseMere: "https://www.goodnewsworld.com/",
+  email: "media@spiritembassyfrance.fr",
+
+  paypal: "https://www.paypal.com/donate/?hosted_button_id=XN3GDGBX3WWRQ",
+
+  // Réunions Zoom. jours : Lundi, Mardi, Mercredi, Jeudi, Vendredi, Samedi, Dimanche
+  // heure : format 24h (heure de Paris). duree : en minutes.
+  zoom: [
+    {
+      titre: "Dévotion quotidienne",
+      jours: ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi"],
+      heure: "06:00", duree: 30,
+      url: "https://us06web.zoom.us/j/86573608027?pwd=KQfuuWcIi8rlwQufrVkqFk8Fk0jjeY.1",
+      id: "865 7360 8027", code: "294249",
+      tel: "+33 1 70 95 03 50"
+    },
+    {
+      titre: "Culte du mardi · Francophonie",
+      jours: ["Mardi"],
+      heure: "19:00", duree: 120,
+      url: "https://us06web.zoom.us/j/88052374186?pwd=MPHVle0EiLFqfIaAO4jbP0eRJUT8b9.1",
+      id: "880 5237 4186", code: "283165",
+      tel: "+33 1 86 99 58 31"
+    },
+    {
+      titre: "Cell group France",
+      jours: ["Mercredi"],
+      heure: "20:00", duree: 90,
+      url: "https://us06web.zoom.us/j/87537739823?pwd=4x7Df0HhE0nWeZT27XaKeDoWzTDKZK.1",
+      id: "875 3773 9823", code: "558262",
+      tel: "+33 1 70 95 01 03"
+    },
+    {
+      titre: "Culte du dimanche · Francophonie",
+      jours: ["Dimanche"],
+      heure: "10:00", duree: 120,
+      url: "https://us06web.zoom.us/j/88052374186?pwd=MPHVle0EiLFqfIaAO4jbP0eRJUT8b9.1",
+      id: "880 5237 4186", code: "283165",
+      tel: "+33 1 86 99 58 31"
+    }
+  ],
+
+  replays: [
+    // { titre: "Culte du 12 mars", url: "https://..." }
+  ]
+};
+LIENS.espaceUrl = function () {
+  return "https://accounts.google.com/AccountChooser?hd=spiritembassyfrance.fr&continue=" +
+    encodeURIComponent(LIENS.scriptTableau);
+};
+===== END FILE =====
+
+===== FILE: site.js =====
+(function () {
+  var EN = {
+    "Accueil":"Home","Cultes":"Services","Zoom":"Zoom","Temps forts":"Highlights","Donner":"Give",
+    "Je m'inscris":"Sign up","Inscription":"Registration","Contact":"Contact",
+    "Rejoignez la famille Spirit Embassy France.":"Join the Spirit Embassy France family.",
+    "Identité":"Identity","Prénom *":"First name *","Nom *":"Last name *","E-mail *":"Email *",
+    "Téléphone *":"Phone *","Date de naissance":"Date of birth","Genre":"Gender","Femme":"Female","Homme":"Male",
+    "Adresse":"Address","Adresse *":"Address *","Code postal *":"Postal code *","Ville *":"City *","Pays":"Country",
+    "Parcours":"Journey","Avez-vous déjà été baptisé(e) ? *":"Have you already been baptized? *",
+    "Non":"No","Oui":"Yes","Souhaitez-vous être baptisé(e) ?":"Would you like to be baptized?",
+    "Oui, je souhaite être baptisé(e)":"Yes, I would like to be baptized",
+    "Je souhaite en savoir plus":"I would like to know more","Pas pour le moment":"Not for now",
+    "En quelle année avez-vous été baptisé(e) ?":"In what year were you baptized?",
+    "Souhaitez-vous être rebaptisé(e) ?":"Would you like to be rebaptized?",
+    "Servir l'église":"Serve the church",
+    "Souhaitez-vous servir dans l'église ? *":"Would you like to serve in the church? *",
+    "Oui, je souhaite servir":"Yes, I would like to serve",
+    "Dans quel domaine souhaitez-vous servir ?":"In which area would you like to serve?",
+    "Jours de disponibilité en semaine":"Weekday availability",
+    "Lundi":"Monday","Mardi":"Tuesday","Mercredi":"Wednesday","Jeudi":"Thursday","Vendredi":"Friday",
+    "Samedi":"Saturday","Dimanche":"Sunday","Consentement":"Consent",
+    "Envoyer mon inscription":"Submit my registration","Merci !":"Thank you!",
+    "Votre inscription est bien enregistrée.":"Your registration has been saved.",
+    "Retour à l'accueil":"Back to home","Inscrire une autre personne":"Register another person",
+    "Mentions légales":"Legal notice","Confidentialité":"Privacy","Espace responsables":"Leaders area",
+    "Bienvenue dans notre famille. Venez adorer, grandir et servir avec nous à Sarcelles et en ligne.":
+      "Welcome to our family. Come worship, grow and serve with us in Sarcelles and online.",
+    "Nos cultes":"Our services","Devenez membre":"Become a member",
+    "Rejoindre l'église en ligne":"Join church online",
+    "Inscrivez-vous pour rejoindre la famille Spirit Embassy France.":"Sign up to join the Spirit Embassy France family.",
+    "Une famille":"A family","Le baptême":"Baptism","Les cultes":"Services",
+    "Des cellules de maison et des groupes de prière pour grandir ensemble, près de chez vous.":"House cells and prayer groups to grow together, close to home.",
+    "Faites le pas de la foi et accompagnez-vous d'un parcours vers le baptême.":"Take the step of faith and follow a path towards baptism.",
+    "Des cultes chaque semaine, sur place à Sarcelles et en ligne sur Zoom.":"Weekly services, in person in Sarcelles and online on Zoom.",
+    "Rejoindre sur Zoom":"Join on Zoom",
+    "Offrandes et semences":"Offerings and seeds","Dîme":"Tithe","Social":"Charity",
+    "Devenir partenaire":"Become a partner",
+    "Merci de soutenir l'œuvre de Dieu à Spirit Embassy France.":"Thank you for supporting God's work at Spirit Embassy France.",
+    "Revivez les moments marquants de notre église.":"Relive the highlights of our church.",
+    "Prochains événements":"Upcoming events",
+    "Aucun événement programmé pour le moment.":"No event scheduled for now.",
+    "Nous contacter":"Contact us","Nous trouver":"Find us",
+    "Ouvrir dans Plans (iPhone)":"Open in Apple Maps","Ouvrir dans Google Maps":"Open in Google Maps",
+    "Calendrier (iPhone / Apple)":"Calendar (iPhone / Apple)","Google Agenda":"Google Calendar",
+    "Écrire un e-mail":"Send an email","Passer au contenu":"Skip to content",
+    "Politique de confidentialité":"Privacy policy","Éditeur du site":"Site publisher",
+    "Hébergement":"Hosting","Propriété intellectuelle":"Intellectual property","Église mère":"Mother church",
+    "Sur place":"In person","Sur Zoom":"On Zoom","Sur place et Zoom":"In person and on Zoom"
+  };
+
+  var lang = localStorage.getItem("lang") === "en" ? "en" : "fr";
+  window.SE_LANG = lang;
+  document.documentElement.lang = lang;
+
+  function norm(s) { return s.replace(/\s+/g, " ").trim(); }
+
+  function translate() {
+    if (lang !== "en") return;
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentNode.nodeName;
+        return (p === "SCRIPT" || p === "STYLE" || !n.nodeValue.trim())
+          ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var n, list = [];
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(function (t) {
+      var k = norm(t.nodeValue);
+      if (Object.prototype.hasOwnProperty.call(EN, k)) {
+        var lead = t.nodeValue.match(/^\s*/)[0];
+        var trail = t.nodeValue.match(/\s*$/)[0];
+        t.nodeValue = lead + EN[k] + trail;
+      }
+    });
+    document.querySelectorAll("[placeholder],[title],[aria-label]").forEach(function (el) {
+      ["placeholder", "title", "aria-label"].forEach(function (a) {
+        var v = el.getAttribute(a);
+        if (v && Object.prototype.hasOwnProperty.call(EN, norm(v))) el.setAttribute(a, EN[norm(v)]);
+      });
+    });
+  }
+
+  /* Adresse et cultes lus depuis le Google Sheet (onglets Site et Cultes) */
+  function chargerSite() {
+    if (typeof LIENS === "undefined" || !LIENS.scriptSite) return;
+    fetch(LIENS.scriptSite).then(function (r) { return r.json(); }).then(function (d) {
+      var s = d.site || {};
+      if (s.rue) {
+        var adresse = s.rue + ", " + s.cp + " " + s.ville;
+        if (typeof CONFIG !== "undefined") CONFIG.adresse = adresse;
+        document.querySelectorAll('[data-c="adresse"]').forEach(function (el) { el.textContent = adresse; });
+        var adr = document.getElementById("adr");
+        if (adr) adr.textContent = adresse;
+        var q = encodeURIComponent(adresse);
+        var pa = document.getElementById("apple"), pg = document.getElementById("google");
+        if (pa) pa.href = "https://maps.apple.com/?q=" + q;
+        if (pg) pg.href = "https://www.google.com/maps/search/?api=1&query=" + q;
+      }
+      var liste = document.getElementById("cultes-liste");
+      if (liste && d.cultes && d.cultes.length) {
+        liste.innerHTML = "";
+        d.cultes.forEach(function (c) {
+          var div = document.createElement("div");
+          div.className = "carte";
+          var t = document.createElement("p");
+          t.className = "carte-titre";
+          t.textContent = c.jour + " · " + c.titre;
+          var m = document.createElement("p");
+          m.textContent = c.mode + " · " + String(c.heure).replace(":", "h");
+          div.appendChild(t);
+          div.appendChild(m);
+          liste.appendChild(div);
+        });
+        translate();
+      }
+    }).catch(function () {});
+  }
+
+  function init() {
+    var main = document.querySelector("main");
+    if (main && !main.id) main.id = "contenu-principal";
+
+    if (!document.querySelector(".skip")) {
+      var skip = document.createElement("a");
+      skip.className = "skip";
+      skip.href = "#" + (main ? main.id : "");
+      skip.textContent = "Passer au contenu";
+      document.body.insertBefore(skip, document.body.firstChild);
+    }
+
+    var logo = document.querySelector("header .logo");
+    if (logo && !logo.querySelector(".logo-img")) {
+      var s = document.createElement("span");
+      s.className = "logo-img";
+      s.setAttribute("role", "img");
+      s.setAttribute("aria-label", "Logo Spirit Embassy");
+      logo.insertBefore(s, logo.firstChild);
+    }
+
+    var liens = document.querySelector("header .liens");
+    if (liens) {
+      if (!liens.querySelector('a[href="contact.html"]')) {
+        var c = document.createElement("a");
+        c.href = "contact.html";
+        c.textContent = "Contact";
+        liens.appendChild(c);
+      }
+      if (!liens.querySelector(".langue")) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "langue";
+        b.textContent = lang === "fr" ? "EN" : "FR";
+        b.setAttribute("aria-label", lang === "fr" ? "Switch to English" : "Passer en français");
+        b.onclick = function () {
+          localStorage.setItem("lang", lang === "fr" ? "en" : "fr");
+          location.reload();
+        };
+        liens.appendChild(b);
+      }
+    }
+
+    var foot = document.querySelector("footer");
+    if (foot && !foot.querySelector(".legal")) {
+      var p = document.createElement("p");
+      p.className = "legal";
+      p.innerHTML = '<a href="mentions.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="contact.html">Contact</a>';
+      foot.appendChild(p);
+    }
+
+    // Couleur de la barre du navigateur sur mobile (une seule valeur pour tout le site)
+    var tc = document.querySelector('meta[name="theme-color"]');
+    if (!tc) {
+      tc = document.createElement("meta");
+      tc.name = "theme-color";
+      document.head.appendChild(tc);
+    }
+    tc.content = "#0A0D14";
+    translate();
+    setTimeout(translate, 400);
+    setTimeout(translate, 1500);
+    chargerSite();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+
+  // Mesure d'audience GoatCounter, sans cookie
+  if (!document.querySelector("script[data-goatcounter]")) {
+    var gc = document.createElement("script");
+    gc.async = true;
+    gc.src = "//gc.zgo.at/count.js";
+    gc.setAttribute("data-goatcounter", "https://se-france.goatcounter.com/count");
+    document.head.appendChild(gc);
+  }
+})();
+===== END FILE =====
