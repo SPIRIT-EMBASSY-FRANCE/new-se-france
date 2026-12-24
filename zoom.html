@@ -46,7 +46,7 @@
 <script>
 const ORDRE = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
 const CODES = { Lundi:"MO", Mardi:"TU", Mercredi:"WE", Jeudi:"TH", Vendredi:"FR", Samedi:"SA", Dimanche:"SU" };
-const esc = s => String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"<",">":">",'"':"&quot;","'":"&#39;"}[c]));
+const esc = s => String(s || "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 const urlSure = u => /^https:\/\//.test(u) ? u : "#";
 
 const parts = new Intl.DateTimeFormat("fr-FR", { timeZone:"Europe/Paris", weekday:"long", hour:"2-digit", minute:"2-digit", hour12:false }).formatToParts(new Date());

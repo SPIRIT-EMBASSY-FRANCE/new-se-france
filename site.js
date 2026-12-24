@@ -168,6 +168,14 @@
       foot.appendChild(p);
     }
 
+    // Couleur de la barre du navigateur sur mobile (une seule valeur pour tout le site)
+    var tc = document.querySelector('meta[name="theme-color"]');
+    if (!tc) {
+      tc = document.createElement("meta");
+      tc.name = "theme-color";
+      document.head.appendChild(tc);
+    }
+    tc.content = "#0A0D14";
     translate();
     setTimeout(translate, 400);
     setTimeout(translate, 1500);
